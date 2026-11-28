@@ -15,7 +15,7 @@ the full proposal (ways-of-working rule). Order = build order.
 - Corrected 2026-11-28: implemented on frontend branch `feature/expose-manager-availability-view` (OpenSpec changes `2026-09-07-spec-01-…`, `2026-09-08-spec-02-…` archived on the branch, `spec-03-manager-availability-scheduling-ui` still open there). `tsc` clean on that branch.
 - **Action:** merge after the backend `feature/openspec-proposal-expose-manager-availability-view` is merged and deployed. Blocks P2.
 
-## P1 — `add-branch-staffing-requirements` (backend) — 📝 proposed 2026-11-28
+## P1 — `add-branch-staffing-requirements` (backend) — 🛠 implemented 2026-11-28 (`605c833`), DB checks pending
 - OpenSpec change on branch `feature/add-branch-staffing-requirements` (`1672335`): proposal, 4 spec deltas, design, tasks — `openspec validate` passes. Next: `/opsx:apply`.
 - Decisions taken with the user (2026-11-28): định mức = new `requiredHeadcount` (minimum), `maxAssignments` stays the ceiling; CN 10–16 ≥ 3 = new `CoverageRequirement` table; `Employee.terminationDate`; no real data in seed (P6 import), one NVL-like demo config only; **no weekday templates** — one template serves every day of a branch, Tân Tạo's weekend differences (TT-04) are adjusted on the generated week (P2).
 - Scope: `requiredHeadcount` on sub shift templates/sub shifts (copied by generation), `/coverage-requirements` CRUD (branch-scoped writes), `BranchScheduleConfig.maxKhungPerDay`, `Employee.terminationDate`.
