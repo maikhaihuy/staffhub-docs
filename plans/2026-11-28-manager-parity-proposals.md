@@ -15,20 +15,20 @@ the full proposal (ways-of-working rule). Order = build order.
 - Corrected 2026-11-28: implemented on frontend branch `feature/expose-manager-availability-view` (OpenSpec changes `2026-09-07-spec-01-…`, `2026-09-08-spec-02-…` archived on the branch, `spec-03-manager-availability-scheduling-ui` still open there). `tsc` clean on that branch.
 - **Action:** merge after the backend `feature/openspec-proposal-expose-manager-availability-view` is merged and deployed. Blocks P2.
 
-## P1 — `branch-weekday-templates-and-coverage` (backend) — 📝 proposed 2026-11-28
-- OpenSpec change on branch `feature/branch-weekday-templates-and-coverage` (`5d70780`): proposal, 5 spec deltas, design, tasks — `openspec validate` passes. Next: `/opsx:apply`.
-- Decisions taken with the user (2026-11-28): định mức = new `requiredHeadcount` (minimum), `maxAssignments` stays the ceiling; CN 10–16 ≥ 3 = new `CoverageRequirement` table; `Employee.terminationDate`; no real data in seed (P6 import), one NVL-like demo config only.
-- Scope: `MasterShiftTemplate.daysOfWeek` (one ACTIVE template per weekday per branch), `requiredHeadcount` on sub shift templates/sub shifts (copied by generation), `/coverage-requirements` CRUD (branch-scoped writes), `BranchScheduleConfig.maxKhungPerDay`, `Employee.terminationDate`.
+## P1 — `add-branch-staffing-requirements` (backend) — 📝 proposed 2026-11-28
+- OpenSpec change on branch `feature/add-branch-staffing-requirements` (`1672335`): proposal, 4 spec deltas, design, tasks — `openspec validate` passes. Next: `/opsx:apply`.
+- Decisions taken with the user (2026-11-28): định mức = new `requiredHeadcount` (minimum), `maxAssignments` stays the ceiling; CN 10–16 ≥ 3 = new `CoverageRequirement` table; `Employee.terminationDate`; no real data in seed (P6 import), one NVL-like demo config only; **no weekday templates** — one template serves every day of a branch, Tân Tạo's weekend differences (TT-04) are adjusted on the generated week (P2).
+- Scope: `requiredHeadcount` on sub shift templates/sub shifts (copied by generation), `/coverage-requirements` CRUD (branch-scoped writes), `BranchScheduleConfig.maxKhungPerDay`, `Employee.terminationDate`.
 - Moved out: Tân Tạo pay presets (30k/h, PC 20k) → P5.
 
 ## P1-FE — `branch-schedule-settings-ui` (frontend)
-- Branch settings: list templates with weekday chips; edit khung (time, định mức); coverage requirements table; max khung/day; Tân Tạo presets.
+- Branch settings: edit khung (time, định mức); coverage requirements table; max khung/day; Tân Tạo presets.
 - Employee form: termination date.
 
 ## P2 — `weekly-schedule-lifecycle` (backend) — QĐ-19, QĐ-26, QĐ-30, QĐ-34, QĐ-37
 - `MasterShift.publishedAt DateTime?`, `MasterShift.isClosed Boolean @default(false)`, `SubShift.isClosed Boolean @default(false)`.
 - `Assignment.plannedStartTime / plannedEndTime DateTime?` (must lie inside the SubShift window; null = whole khung).
-- `POST /schedules/weeks { branchId, weekStart }` — generate the 7 days from the weekday-matching template (idempotent, skip existing days); unpublished.
+- `POST /schedules/weeks { branchId, weekStart }` — generate the 7 days from the branch template (`masterShiftTemplateId` in the body when the branch has more than one active template; idempotent, skip existing days); unpublished. Manager then adjusts weekday differences (e.g. Tân Tạo T7 no Tối, CN no Chiều) on the draft.
 - `GET /schedules/weeks/:weekStart?branchId=` — one payload for the grid: days → khung → assignments + availabilities + flags.
 - `POST /schedules/weeks/:weekStart/publish?branchId=` — sets `publishedAt` on all days; audit log.
 - `PATCH /master-shifts/:id/closed`, `PATCH /sub-shifts/:id/closed`.

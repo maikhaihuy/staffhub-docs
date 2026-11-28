@@ -44,7 +44,8 @@ build order P0–P6: [`plans/2026-11-28-manager-parity-proposals.md`](plans/2026
 Confirmed decisions:
 - **D1** Replace the sheets fully; one-month parallel run.
 - **D2** No duty/role split. Branch template → fixed khung per day (NVL: Sáng 8–12, Trưa 12–16,
-  Tối 16–21:30; Tân Tạo: 4 staggered khung that differ by weekday) → assign from availability.
+  Tối 16–21:30; Tân Tạo: 4 staggered khung) → assign from availability. One template serves every day of a
+  branch; Tân Tạo's fixed weekend differences are adjusted by the manager on the generated week.
   Partial windows (`10-12`) are supported for availability and assignment.
 - **D3** No employee check-in/out for now; the Manager corrects actual hours.
 - **D4** OT approval, OT multiplier ≠ 1 and shift-revenue bonus are deferred.

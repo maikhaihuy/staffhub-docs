@@ -38,7 +38,7 @@ Still not merged into `develop`:
 
 Risks spotted:
 - **Timezone (corrected 2026-11-28)**: shift times follow a "floating wall-clock" convention — shop-local time stored in UTC components (`08:00` → `T08:00Z`), rendered with `getUTCHours()`. Generation used `setHours`, correct only on UTC hosts (Railway): on a UTC+7 dev machine 08:00 became 15:00. Fixed by OpenSpec change `2026-11-28-fix-shift-generation-timezone`; no data migration needed. Follow-ups: check-in/out default `new Date()` (real instant, breaks the convention) and week-boundary math in `AvailabilityController`.
-- `MasterShiftTemplate` has no weekday dimension — Tân Tạo needs different khung per weekday (TT-04).
+- `MasterShiftTemplate` has no weekday dimension — kept that way (user decision 2026-11-28): Tân Tạo's weekend differences (TT-04) are adjusted on the generated week.
 - `PayPeriod` has no `branchId`.
 - ~~Project instructions described the retired Zalo Mini App repo~~ — replaced by `staffhub-docs/CLAUDE.md` (2026-11-28).
 
@@ -47,7 +47,7 @@ Risks spotted:
 | Sheet concept | StaffHub model | Change needed |
 |---|---|---|
 | Branch (NVL, Tân Tạo — separate file sets, QĐ-32) | `Branch` | none |
-| `Khung` tab: Sáng 8–12 / Trưa 12–16 / Tối 16–21:30, định mức 2 | `MasterShiftTemplate` "Ngày" with one `SubShiftTemplate` per khung, `maxAssignments` = định mức | add `daysOfWeek Int[]` to `MasterShiftTemplate` (TT-04: T2–T6 / T7 / CN differ) |
+| `Khung` tab: Sáng 8–12 / Trưa 12–16 / Tối 16–21:30, định mức 2 | one `MasterShiftTemplate` "Ngày" per branch with one `SubShiftTemplate` per khung | add `requiredHeadcount` (định mức, minimum); `maxAssignments` stays the ceiling. Tân Tạo's weekday differences (TT-04) are not modelled — adjusted on the generated week |
 | Exception headcount by time window (CN 10–16 needs 3, QĐ-38) | — | new `CoverageRequirement { branchId, daysOfWeek[], startTime, endTime, minHeadcount }` |
 | One day of a week at a branch | `MasterShift` (one per branch per day) | — |
 | One khung on a day | `SubShift` | — |
@@ -78,13 +78,13 @@ Risks spotted:
 6. ✅ Project-level instructions rewritten — `staffhub-docs/CLAUDE.md` (2026-11-28).
 
 ### M1 — Branch scheduling config (backend + frontend)
-- `MasterShiftTemplate.daysOfWeek`; `requiredHeadcount` on khung; `CoverageRequirement`; `BranchScheduleConfig.maxKhungPerDay` (Tân Tạo pay presets moved to M4/P5).
+- `requiredHeadcount` on khung; `CoverageRequirement`; `BranchScheduleConfig.maxKhungPerDay` (Tân Tạo pay presets moved to M4/P5). No weekday templates.
 - `Employee.terminationDate`.
 - Seed/import NVL + Tân Tạo templates, employees, rates from the sheets.
-- Frontend: edit khung per weekday + coverage requirements on the branch settings screen.
+- Frontend: edit khung (định mức) + coverage requirements on the branch settings screen.
 
 ### M2 — Weekly scheduling loop (core of the Manager role)
-1. **Mở đăng ký tuần** — `POST /schedules/weeks { branchId, weekStart }` generates 7 draft MasterShifts from the weekday-matching template (idempotent; skips existing days).
+1. **Mở đăng ký tuần** — `POST /schedules/weeks { branchId, weekStart }` generates 7 draft MasterShifts from the branch template (idempotent; skips existing days); the manager then fixes weekday differences on the draft (Tân Tạo T7/CN).
 2. **Employees register** on the draft SubShifts (existing `/my-availabilities` once the frontend availability branch is merged, partial times enabled; include spec-04's branch-membership check on `POST /availability`).
 3. **Manager availability matrix** — employee × day × khung grid (like `Lưu đăng ký`), cells show `x` / `10-12` / empty.
 4. **Draft roster on a weekly grid** (like `Lịch kế hoạch`): click a cell → pick from registered employees (registered ones first, partial window pre-filled into `plannedStart/End`), anyone else still allowed.

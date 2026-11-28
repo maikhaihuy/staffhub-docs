@@ -22,6 +22,6 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | spec-02 `expose-manager-availability-view` (backend) | code done on branch, unit tests green, waiting for PR/merge |
 | P0b spec-01 + spec-03 (frontend `feature/expose-manager-availability-view`) | code done on branch, `tsc` clean, merge after backend spec-02 is deployed |
 | `docs/link-staffhub-docs` (both repos) | waiting for PR/merge |
-| P1 `branch-weekday-templates-and-coverage` (backend) | 📝 proposed on `feature/branch-weekday-templates-and-coverage`, ready for `/opsx:apply` |
+| P1 `add-branch-staffing-requirements` (backend) | 📝 proposed on `feature/add-branch-staffing-requirements`, ready for `/opsx:apply` |
 | B14 `scope-scheduling-writes-to-managed-branches` (security) | to propose — right after P1 |
 | P1-FE, P2–P6 | not started |
