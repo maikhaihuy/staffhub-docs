@@ -23,5 +23,6 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | P0b spec-01 + spec-03 (frontend `feature/expose-manager-availability-view`) | code done on branch, `tsc` clean, merge after backend spec-02 is deployed |
 | `docs/link-staffhub-docs` (both repos) | waiting for PR/merge |
 | P1 `add-branch-staffing-requirements` (backend) | ✅ implemented + verified on DB (unit, e2e, migration diff, seed) — ready for PR/archive |
-| B14 `scope-manager-writes-to-managed-branches` (backend, security) | 📝 proposed on `feature/scope-manager-writes-to-managed-branches` (`282d248`) |
-| P1-FE, P2–P6 | not started |
+| B14 `scope-manager-writes-to-managed-branches` (backend, security) | ✅ merged into `develop`, archived |
+| P1-FE `branch-schedule-settings-ui` (frontend) | 📝 proposed on `feature/branch-schedule-settings-ui` (`cd2e9c3`), awaiting review |
+| P2–P6 | not started |
