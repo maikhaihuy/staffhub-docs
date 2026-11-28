@@ -1,0 +1,69 @@
+# CLAUDE.md — StaffHub (project level)
+
+This repo (`staffhub-docs`) holds **cross-repo, project-level** documents: plans, decisions,
+roadmap, proposal briefs, backlog. It contains no code.
+
+Technical detail lives in each code repo's own `CLAUDE.md` and `openspec/` — **those win** over
+anything here if they disagree, and code wins over both.
+
+## The product
+
+StaffHub is a workforce management system for a small milk tea shop with two branches,
+**NVL** (Nguyễn Văn Luông) and **Tân Tạo**. Roles: Owner/Admin, Manager (branch-scoped), Employee.
+
+## Repos
+
+| Repo | What | Key docs |
+|---|---|---|
+| `staffhub-backend` | NestJS 11 + Prisma + PostgreSQL REST API (deployed on Railway) | `CLAUDE.md`, `openspec/project.md`, `openspec/specs/` |
+| `staffhub-frontend` | Next.js 15 web app for **all** roles, mobile-first for staff screens | `CLAUDE.md`, `openspec/specs/` |
+| `staffhub-docs` | this repo | `README.md` |
+
+There is **no Zalo Mini App**. That plan was retired on 2026-08-30 (the old `staffhub-zmp` folder
+is dead). Zalo is only an optional login identity; password login is primary.
+
+## Where things go
+
+- A change to one repo's behavior → an OpenSpec change **in that repo**
+  (`/opsx:propose` → apply → archive). Its spec is the source of truth for that behavior.
+- A feature that spans both repos → **two** OpenSpec changes (backend first, then frontend), each
+  linking the other and the plan doc here.
+- Plans, decisions, roadmap, briefs that feed several changes, backlog → **this repo**.
+- Every brief here must be re-checked against the actual code before it becomes a proposal.
+  Before auditing, run `git fetch` and confirm the local branch is up to date.
+
+## Current focus (2026-11-28)
+
+Replace the manager's two Google Sheets (registration + scheduling/payroll) with StaffHub, then
+run both in parallel for one month. Plan:
+[`plans/2026-11-28-manager-sheet-parity.md`](plans/2026-11-28-manager-sheet-parity.md);
+build order P0–P6: [`plans/2026-11-28-manager-parity-proposals.md`](plans/2026-11-28-manager-parity-proposals.md).
+
+Confirmed decisions:
+- **D1** Replace the sheets fully; one-month parallel run.
+- **D2** No duty/role split. Branch template → fixed khung per day (NVL: Sáng 8–12, Trưa 12–16,
+  Tối 16–21:30; Tân Tạo: 4 staggered khung that differ by weekday) → assign from availability.
+  Partial windows (`10-12`) are supported for availability and assignment.
+- **D3** No employee check-in/out for now; the Manager corrects actual hours.
+- **D4** OT approval, OT multiplier ≠ 1 and shift-revenue bonus are deferred.
+
+The sheets' `Quyết định` tab (QĐ-01…QĐ-38, TT-01…TT-11) is the field-tested requirement log;
+proposals cite the QĐ they implement.
+
+## Conventions that cross repos
+
+- **Shift times are floating wall-clock times**: shop-local time (Asia/Ho_Chi_Minh) stored in the
+  UTC components of a timestamp (`08:00` → `…T08:00:00.000Z`). Backend:
+  `src/common/helpers/shift-time.helper.ts` (UTC getters/setters only, never `setHours`).
+  Frontend: render with `getTime()` / `getUTCHours()` in `src/lib/utils/dateTimeHelpers.ts`,
+  never `getHours()`.
+- Authorization: backend CASL is the security boundary; frontend CASL is only a UI hint.
+  Manager access is scoped with `$managedBranches`.
+- User-facing copy is Vietnamese, warm and simple ("Vào ca", "Kết ca", "Tiền của bạn").
+  Docs, code, prompts and file names stay in English.
+
+## Writing docs here
+
+- Date-prefix plans and audits (`plans/YYYY-MM-DD-<topic>.md`).
+- Put a status line at the top of every proposal/brief, and update it when the work lands.
+- Closed docs go to `archive/` with a row in `archive/README.md`. Don't delete history.
