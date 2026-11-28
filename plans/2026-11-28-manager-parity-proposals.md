@@ -15,12 +15,11 @@ the full proposal (ways-of-working rule). Order = build order.
 - Corrected 2026-11-28: implemented on frontend branch `feature/expose-manager-availability-view` (OpenSpec changes `2026-09-07-spec-01-…`, `2026-09-08-spec-02-…` archived on the branch, `spec-03-manager-availability-scheduling-ui` still open there). `tsc` clean on that branch.
 - **Action:** merge after the backend `feature/openspec-proposal-expose-manager-availability-view` is merged and deployed. Blocks P2.
 
-## P1 — `branch-weekday-templates-and-coverage` (backend)  — QĐ-13, QĐ-18, QĐ-38, TT-01, TT-04
-- `MasterShiftTemplate.daysOfWeek Int[]` (0=CN … 6=T7, default all days); validation: per branch, an ACTIVE template's weekdays must not overlap another ACTIVE template's.
-- New `CoverageRequirement { id, branchId, daysOfWeek Int[], startTime @db.Time, endTime @db.Time, minHeadcount, note }` + CRUD, branch-scoped Manager grant.
-- `BranchScheduleConfig`: `maxKhungPerDay Int?`, `rateOverrideAmount Decimal?`, `allowanceAmount Decimal?`.
-- `Employee.terminationDate DateTime?` (QĐ-24).
-- Migration + seed for NVL (3 khung, 2-2-2, CN 10–16 ≥ 3, max 2 khung/day) and Tân Tạo (TT-04 per weekday, max 2 ca/day, 30k / 20k presets).
+## P1 — `branch-weekday-templates-and-coverage` (backend) — 📝 proposed 2026-11-28
+- OpenSpec change on branch `feature/branch-weekday-templates-and-coverage` (`5d70780`): proposal, 5 spec deltas, design, tasks — `openspec validate` passes. Next: `/opsx:apply`.
+- Decisions taken with the user (2026-11-28): định mức = new `requiredHeadcount` (minimum), `maxAssignments` stays the ceiling; CN 10–16 ≥ 3 = new `CoverageRequirement` table; `Employee.terminationDate`; no real data in seed (P6 import), one NVL-like demo config only.
+- Scope: `MasterShiftTemplate.daysOfWeek` (one ACTIVE template per weekday per branch), `requiredHeadcount` on sub shift templates/sub shifts (copied by generation), `/coverage-requirements` CRUD (branch-scoped writes), `BranchScheduleConfig.maxKhungPerDay`, `Employee.terminationDate`.
+- Moved out: Tân Tạo pay presets (30k/h, PC 20k) → P5.
 
 ## P1-FE — `branch-schedule-settings-ui` (frontend)
 - Branch settings: list templates with weekday chips; edit khung (time, định mức); coverage requirements table; max khung/day; Tân Tạo presets.
@@ -61,7 +60,7 @@ the full proposal (ways-of-working rule). Order = build order.
 - Check-in/out endpoints untouched (D3).
 
 ## P5 — `monthly-payroll-summary` (backend + frontend) — QĐ-06, QĐ-07, QĐ-10, QĐ-24, TT-06
-- `TimeLog.rateOverride Decimal?`, `TimeLog.allowance Decimal?` (Tân Tạo ticks; amounts from `BranchScheduleConfig`), honored by `PayrollEntryService.generate`.
+- `TimeLog.rateOverride Decimal?`, `TimeLog.allowance Decimal?` (Tân Tạo ticks), honored by `PayrollEntryService.generate`; preset amounts `BranchScheduleConfig.rateOverrideAmount` / `allowanceAmount` (moved here from P1).
 - `GET /time-logs/summary?branchId&from&to` → live per-employee hours, delta vs plan, estimated amount (shared pay helper with `generate`); missing rate → warning, amount 0 (same as sheet today).
 - `PayPeriod.branchId`; "recalculate" for `OPEN` periods so post-generation corrections are reflected (today `generate()` skips TimeLogs that already have an entry).
 - No OT multiplier ≠ 1, no tam suất (D4); existing discretionary `bonus` unchanged.

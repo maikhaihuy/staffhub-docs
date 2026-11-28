@@ -78,7 +78,7 @@ Risks spotted:
 6. ✅ Project-level instructions rewritten — `staffhub-docs/CLAUDE.md` (2026-11-28).
 
 ### M1 — Branch scheduling config (backend + frontend)
-- `MasterShiftTemplate.daysOfWeek`; `CoverageRequirement`; `BranchScheduleConfig.maxKhungPerDay`, `rateOverridePreset`, `allowancePreset`.
+- `MasterShiftTemplate.daysOfWeek`; `requiredHeadcount` on khung; `CoverageRequirement`; `BranchScheduleConfig.maxKhungPerDay` (Tân Tạo pay presets moved to M4/P5).
 - `Employee.terminationDate`.
 - Seed/import NVL + Tân Tạo templates, employees, rates from the sheets.
 - Frontend: edit khung per weekday + coverage requirements on the branch settings screen.
