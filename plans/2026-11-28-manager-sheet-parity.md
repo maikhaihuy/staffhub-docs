@@ -37,7 +37,7 @@ Still not merged into `develop`:
 - `feature/openspec-proposal-expose-manager-availability-view` (Spec 2 — Manager can read branch availability; `AvailabilityService` still hard-codes `employeeId: employee.id`). **Blocking for M2.**
 
 Risks spotted:
-- **Timezone (corrected 2026-11-28)**: shift times follow a "floating wall-clock" convention — shop-local time stored in UTC components (`08:00` → `T08:00Z`), rendered with `getUTCHours()`. Generation used `setHours`, correct only on UTC hosts (Railway): on a UTC+7 dev machine 08:00 became 15:00. Fixed on branch `fix/shift-generation-timezone` (`c6f1b67`, OpenSpec `fix-shift-generation-timezone`); no data migration needed. Follow-ups: check-in/out default `new Date()` (real instant, breaks the convention) and week-boundary math in `AvailabilityController`.
+- **Timezone (corrected 2026-11-28)**: shift times follow a "floating wall-clock" convention — shop-local time stored in UTC components (`08:00` → `T08:00Z`), rendered with `getUTCHours()`. Generation used `setHours`, correct only on UTC hosts (Railway): on a UTC+7 dev machine 08:00 became 15:00. Fixed by OpenSpec change `2026-11-28-fix-shift-generation-timezone`; no data migration needed. Follow-ups: check-in/out default `new Date()` (real instant, breaks the convention) and week-boundary math in `AvailabilityController`.
 - `MasterShiftTemplate` has no weekday dimension — Tân Tạo needs different khung per weekday (TT-04).
 - `PayPeriod` has no `branchId`.
 - ~~Project instructions described the retired Zalo Mini App repo~~ — replaced by `staffhub-docs/CLAUDE.md` (2026-11-28).
@@ -72,8 +72,8 @@ Risks spotted:
 ### M0 — Prerequisites (first)
 1. Merge `expose-manager-availability-view` — already based on `develop` tip, unit tests 368/368 green, tsc clean for its files (verified 2026-11-28); e2e + reseed of Manager grants still to run against a DB.
 2. ~~Decide on earnings summary~~ — merged; M3/M4 now build on its `TimeLog → PayrollEntry` pipeline instead of a parallel calculation.
-3. ✅ Timezone-independent shift generation — branch `fix/shift-generation-timezone` (local, not pushed).
-4. **Fix employee availability registration (spec-01, [`proposals/spec-01-fix-employee-availability-registration.md`](../proposals/spec-01-fix-employee-availability-registration.md)) — still not done (re-checked 2026-11-28).** `/my-availabilities/[id]` still calls `POST/DELETE /assignments`; Employee has no `create:assignments` grant → real employees get 403. Blocks M2 step 2 (employees register). Frontend-only fix.
+3. ✅ Timezone-independent shift generation — `fix/shift-generation-timezone`, archived as OpenSpec change `2026-11-28-fix-shift-generation-timezone` (spec `shift-time-convention`).
+4. **Merge frontend `feature/expose-manager-availability-view`** (corrected 2026-11-28 — earlier note said spec-01 was not done; it is implemented on this unmerged branch). Based on `develop` tip, `tsc` clean. Contains spec-01 (Đăng ban uses `/availability`, fixes the employee 403), the frontend side of spec-02, and spec-03 (`/availabilities` card-list screen + registered-employee badge in `/rosters`). Merge **after** the backend spec-02 branch is merged and deployed. The spec-03 card list is fine as an interim screen; P2/P3-FE later turns it into the weekly grid.
 5. Frontend nav: `/availabilities` entry points to a page that doesn't exist; `/rosters` is gated on subject `Roster` (no such permission) — fix as part of P2/P3-FE.
 6. ✅ Project-level instructions rewritten — `staffhub-docs/CLAUDE.md` (2026-11-28).
 
@@ -85,7 +85,7 @@ Risks spotted:
 
 ### M2 — Weekly scheduling loop (core of the Manager role)
 1. **Mở đăng ký tuần** — `POST /schedules/weeks { branchId, weekStart }` generates 7 draft MasterShifts from the weekday-matching template (idempotent; skips existing days).
-2. **Employees register** on the draft SubShifts (existing `/my-availabilities` once spec-01 is fixed, partial times enabled; include spec-04's branch-membership check on `POST /availability`).
+2. **Employees register** on the draft SubShifts (existing `/my-availabilities` once the frontend availability branch is merged, partial times enabled; include spec-04's branch-membership check on `POST /availability`).
 3. **Manager availability matrix** — employee × day × khung grid (like `Lưu đăng ký`), cells show `x` / `10-12` / empty.
 4. **Draft roster on a weekly grid** (like `Lịch kế hoạch`): click a cell → pick from registered employees (registered ones first, partial window pre-filled into `plannedStart/End`), anyone else still allowed.
 5. **Live warnings** from a rule validator — `GET /schedules/weeks/:weekStart/validation?branchId=`:

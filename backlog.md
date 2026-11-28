@@ -15,7 +15,8 @@ priority; these come after it unless noted.
 | B6 | Week-boundary math in `AvailabilityController` / unused `date.helper.ts` uses `setHours` | backend | `fix-shift-generation-timezone` follow-up | open | Do right after `expose-manager-availability-view` merges. |
 | B7 | `openspec/project.md` still says password login is "being phased out in favor of Zalo" (lines ~119–120) and "onboarding before first Zalo login" (~150) | backend | old backend doc-fix note | open | One-line edits; stale context for every `/opsx:propose`. |
 | B8 | Expired-session redirect clears `access_token` but leaves `refresh_token` cookie | frontend | old frontend proposal H | open | `src/middleware.ts` ~line 31, one-line fix. |
-| B9 | `/rosters` nav gated on subject `Roster` (no such permission); `/availabilities` nav points to a missing page | frontend | Sep 2026 availability audit | open | Fix inside P2/P3-FE. |
+| B9 | `/rosters` nav gated on subject `Roster` (no such permission) | frontend | Sep 2026 availability audit | open | Still `Roster` on the availability branch too. Fix inside P2/P3-FE. (`/availabilities` page exists on that branch.) |
 | B10 | `SubShift.maxAssignments` not enforced server-side | backend | Sep 2026 availability audit | open | Parity plan treats it as a warning (P3), not a hard block — close if that's accepted. |
 | B11 | OT approval flow, OT multiplier ≠ 1, shift-revenue bonus (tam suất) | both | `openspec-proposal-payroll-bonus-overtime` (Sep 2026) | deferred | Parity decision D4: later. Discretionary bonus (`PayrollEntry.bonus`) already exists. |
 | B12 | Retired `staffhub-zmp` folder still exists next to the repos | — | — | open | Archive or delete; nothing should be built there. |
+| B13 | Frontend remote branch `feat/server-side-auth-…` (server-side session, 4 commits, not merged) | frontend | found 2026-11-28 | unknown | Decide: continue, merge or drop. |

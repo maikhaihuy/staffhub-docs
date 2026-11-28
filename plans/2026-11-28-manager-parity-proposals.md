@@ -11,9 +11,9 @@ the full proposal (ways-of-working rule). Order = build order.
 - **What:** combine `workDate` + template `@db.Time` explicitly in `Asia/Ho_Chi_Minh` (single helper, reused by every generator in this plan). Unit tests for 08:00 and 21:30 on a UTC process (`TZ=UTC`).
 - **Depends:** nothing. Blocks P2.
 
-## P0b — `fix-employee-availability-registration` (frontend) — = spec-01
-- Full spec: [`proposals/spec-01-fix-employee-availability-registration.md`](../proposals/spec-01-fix-employee-availability-registration.md). Re-checked 2026-11-28: still not done (no `src/features/availability/`, `assignment-item.tsx` still uses `useCreateAssignment`).
-- **Depends:** nothing. Blocks P2 (employees must be able to register).
+## P0b — `spec-01-fix-employee-availability-registration` (frontend) — ✅ implemented, not merged
+- Corrected 2026-11-28: implemented on frontend branch `feature/expose-manager-availability-view` (OpenSpec changes `2026-09-07-spec-01-…`, `2026-09-08-spec-02-…` archived on the branch, `spec-03-manager-availability-scheduling-ui` still open there). `tsc` clean on that branch.
+- **Action:** merge after the backend `feature/openspec-proposal-expose-manager-availability-view` is merged and deployed. Blocks P2.
 
 ## P1 — `branch-weekday-templates-and-coverage` (backend)  — QĐ-13, QĐ-18, QĐ-38, TT-01, TT-04
 - `MasterShiftTemplate.daysOfWeek Int[]` (0=CN … 6=T7, default all days); validation: per branch, an ACTIVE template's weekdays must not overlap another ACTIVE template's.

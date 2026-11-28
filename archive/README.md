@@ -2,8 +2,7 @@
 
 These were working docs in the claude.ai Project "staffhub" (path `claude/<file>`). Each was
 re-checked against the code on 2026-11-28. Most are closed: the real record of what was built is
-the archived OpenSpec change in the owning repo (`openspec/changes/archive/`). Only the two still
-open specs were copied here in full (to [`../proposals/`](../proposals/)); still-open fragments
+the archived OpenSpec change in the owning repo (`openspec/changes/archive/`). spec-01 and spec-04 were copied here in full (to [`../proposals/`](../proposals/)); still-open fragments
 of the others are tracked in [`../backlog.md`](../backlog.md).
 
 Status legend: ✅ done · ♻️ superseded · ⛔ still open (see link) · 📜 history only
@@ -19,8 +18,8 @@ Status legend: ✅ done · ♻️ superseded · ⛔ still open (see link) · �
 | `backend-availability-scheduling-gap-2026-09-07.md` | 09-07 | ♻️ | Gaps 1–3 → `expose-manager-availability-view`; gap 4 (auto weekly generation) → P2 (manual bulk generate per week); gap 5 → spec-04. Its domain note (SubShift = duty subdivision, may overlap) no longer applies to the shop: decision D2, one SubShift per khung. |
 | `openspec-proposal-expose-manager-availability-view.md` | 09-07 | ♻️ | Reorganized into spec-02 the same day. |
 | `openspec-proposal-frontend-adapt-availability-scheduling.md` | 09-07 | ♻️ | Reorganized into spec-01 + spec-03 the same day. |
-| `spec-01-fix-employee-availability-registration.md` | 09-07 | ⛔ | [`../proposals/spec-01-fix-employee-availability-registration.md`](../proposals/spec-01-fix-employee-availability-registration.md) — P0b, live bug. |
-| `spec-02-expose-manager-availability-view.md` | 09-07 | ✅ code, not merged | Backend branch `feature/openspec-proposal-expose-manager-availability-view` (`dfc055f`) with its own OpenSpec change folder. Merge = M0 step 1. |
-| `spec-03-manager-availability-scheduling-ui.md` | 09-07 | ♻️ | Replaced by P2/P3-FE `manager-weekly-scheduling-ui` (weekly grid like the sheet instead of a card list). |
+| `spec-01-fix-employee-availability-registration.md` | 09-07 | ✅ code, not merged | Frontend branch `feature/expose-manager-availability-view` (archived there as `2026-09-07-spec-01-…`). Copy kept in [`../proposals/spec-01-fix-employee-availability-registration.md`](../proposals/spec-01-fix-employee-availability-registration.md). |
+| `spec-02-expose-manager-availability-view.md` | 09-07 | ✅ code, not merged | Backend branch `feature/openspec-proposal-expose-manager-availability-view` (`dfc055f`); frontend side on `feature/expose-manager-availability-view`. Merge = M0 steps 1 and 4. |
+| `spec-03-manager-availability-scheduling-ui.md` | 09-07 | ✅ code, not merged (interim) | Implemented on frontend branch `feature/expose-manager-availability-view` (`/availabilities` card list, OpenSpec change still open there). P2/P3-FE later turns it into the weekly grid. |
 | `spec-04-availability-branch-membership-check.md` | 09-08 | ⛔ | [`../proposals/spec-04-availability-branch-membership-check.md`](../proposals/spec-04-availability-branch-membership-check.md) — folded into P2. |
 | `CLAUDE.md` (Project copy) | 08-26 | ♻️ | Described a separate Zalo Mini App repo (retired 08-30). Replaced by [`../CLAUDE.md`](../CLAUDE.md). |

@@ -18,7 +18,8 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 
 | Item | State |
 |---|---|
-| P0 `fix-shift-generation-timezone` | ✅ backend branch `fix/shift-generation-timezone` (`c6f1b67`), not pushed |
-| `expose-manager-availability-view` (spec-02) | code done on branch, unit tests green, waiting for PR/merge |
-| P0b spec-01 (employee availability registration) | ⛔ not started — live 403 bug for employees |
-| P1–P6 | not started |
+| P0 `fix-shift-generation-timezone` (backend) | ✅ archived on `fix/shift-generation-timezone`, waiting for PR/merge |
+| spec-02 `expose-manager-availability-view` (backend) | code done on branch, unit tests green, waiting for PR/merge |
+| P0b spec-01 + spec-03 (frontend `feature/expose-manager-availability-view`) | code done on branch, `tsc` clean, merge after backend spec-02 is deployed |
+| `docs/link-staffhub-docs` (both repos) | waiting for PR/merge |
+| P1–P6 | not started — P1 next |

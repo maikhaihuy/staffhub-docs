@@ -1,4 +1,4 @@
-> **Status (re-checked 2026-11-28 against `staffhub-backend` `develop` @ `bf2beaf`): ⛔ NOT DONE.**
+> **Status (re-checked 2026-11-28 against `staffhub-backend` `develop` @ `bf2beaf` and the unmerged spec-02 branch): ⛔ NOT DONE.**
 > `AvailabilityService.create()` still has no branch-membership check. Folded into **P2**
 > (`weekly-schedule-lifecycle`) in [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md),
 > but can still ship on its own. Line references below are from 2026-09-08 — re-check before applying.

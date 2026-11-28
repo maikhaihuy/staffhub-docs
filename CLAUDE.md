@@ -30,7 +30,9 @@ is dead). Zalo is only an optional login identity; password login is primary.
   linking the other and the plan doc here.
 - Plans, decisions, roadmap, briefs that feed several changes, backlog → **this repo**.
 - Every brief here must be re-checked against the actual code before it becomes a proposal.
-  Before auditing, run `git fetch` and confirm the local branch is up to date.
+  Before auditing, run `git fetch`, confirm the local branch is up to date, and list unmerged
+  remote branches (`git branch -r --no-merged origin/develop`) — work is often done on a branch
+  that hasn't been merged yet.
 
 ## Current focus (2026-11-28)
 

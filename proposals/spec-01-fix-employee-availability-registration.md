@@ -1,10 +1,9 @@
-> **Status (re-checked 2026-11-28 against `staffhub-frontend` `develop` @ `28f630e`): ⛔ NOT DONE — live bug.**
-> `src/features/availability/` does not exist; `my-availabilities/[id]/employeeScheduleView/assignment-item.tsx`
-> still calls `useCreateAssignment` / `useDeleteAssignment`. Tracked as **P0b** in
-> [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md); blocks P2.
-> "Spec 2" below = backend `expose-manager-availability-view` (implemented, branch not merged yet).
-> "Spec 3" below is **superseded** by P2/P3-FE (weekly grid instead of a card list) — ignore the
-> forward references to it.
+> **Status (corrected 2026-11-28): ✅ implemented on frontend branch `feature/expose-manager-availability-view`, not merged into `develop` yet.**
+> On that branch: `src/features/availability/` exists, `assignment-item.tsx` → `availability-item.tsx`
+> using `useCreateAvailability`, OpenSpec change archived as `2026-09-07-spec-01-fix-employee-availability-registration`.
+> On `develop` the 403 bug is still live until the branch is merged. Tracked as **P0b** in
+> [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md).
+> Kept here for reference; the branch's OpenSpec change is the real record once merged.
 > Originally written 2026-09-07 (Project doc `claude/spec-01-fix-employee-availability-registration.md`).
 
 # Spec 1 of 3 — Fix employee availability registration (frontend)
