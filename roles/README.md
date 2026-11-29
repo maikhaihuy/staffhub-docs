@@ -18,7 +18,13 @@ changed").
 Helpers inside a dev conversation (`spec-reviewer`, `code-reviewer`) are **subagents** defined in
 each code repo's `.claude/agents/` — the dev calls them, Huy never talks to them.
 
-Start a conversation with: *"You are Ben. Read `staffhub-docs/roles/README.md` and `roles/backend-dev.md`."*
+Starting a role:
+- **Claude Code** (VS Code or terminal, opened in the code repo): type `/ben <task>` in
+  staffhub-backend, `/pippo <task>` or `/quin <what to test>` in staffhub-frontend. The command
+  loads the role files. `.claude/settings.json` gives the session read access to `../staffhub-docs`.
+  One session per item — start a fresh one for the next item.
+- **Claude app** (Blaise): *"You are Blaise. Read `staffhub-docs/roles/README.md` and
+  `roles/ba-po.md`."*
 
 ## Flow of one item
 
@@ -32,6 +38,25 @@ Huy ⇄ Blaise ─▶ briefs/<id>-<slug>.md            (status: ready)
 
 A feature spanning both repos = backend item first, then frontend item. The backend PR text lists
 every API change under **"API changes"**; Blaise turns that into the frontend brief for Pippo.
+
+## Lifecycle artifacts (AI-native SDLC)
+
+We follow the shape of Anthropic's AI-native SDLC playbook — every stage hands a version-controlled,
+agent-readable artifact to the next, and Huy sits at the high-leverage gates — using OpenSpec for
+the middle stages instead of a separate spec library.
+
+| Stage | Artifact | Written by | Human gate (Huy) |
+|---|---|---|---|
+| Plan — intent | `staffhub-docs/briefs/<id>-<slug>.md` (Why / Scope / Acceptance / open questions) | Blaise | confirms open questions → `ready` |
+| Design — spec | `openspec/changes/<change>/proposal.md` + `specs/` deltas + `design.md` (approach, rejected alternatives, API changes); Pippo adds the screen mockup | Ben / Pippo | approves the proposal |
+| Build — plan + diff | `tasks.md`: ordered steps, **tests that must pass**, **rollback** (for migrations) → code | Ben / Pippo | — |
+| Test — evidence | test / tsc / lint output in the PR body; QA report `qa/<date>-<area>.md` | Ben / Pippo, Quin | reads blockers |
+| Review — findings | `openspec/changes/<change>/review.md` (spec-reviewer + code-reviewer findings and what was fixed), summary in the PR | Ben / Pippo | **merges**; extra care for auth/permissions, migrations, payroll |
+| Maintain — feedback | `backlog.md` (from QA, Sentry, the sheet parallel run) → new brief | Blaise | prioritises |
+
+`review.md` is archived with the change, so every merged change carries its own audit trail:
+what was asked (brief) → what was agreed (spec) → what was built (tasks) → what was checked
+(review, QA).
 
 ## Who may edit what (one owner per file)
 
@@ -47,9 +72,13 @@ report or PR text) instead of editing.
 
 ## Rules for every role
 
-- **Git**: never commit to `main`/`develop`, never merge locally. Work on `feature/…`, `bugfix/…`
-  or `docs/…`, commit with Huy's identity, and hand Huy the push command + PR title/body. Pushing
-  is blocked inside these sessions; Huy pushes and merges on GitHub.
+- **Git**: never commit to `main`/`develop`, never merge — Huy merges on GitHub. Work on
+  `feature/…`, `bugfix/…` or `docs/…`.
+  - In **Claude Code** (terminal / VS Code — Ben, Pippo, Quin): push your branch and open the PR
+    yourself with `gh pr create --base develop` (docs: `--base main`), after Huy's go at the
+    "before PR" gate.
+  - In the **Claude app** (Blaise, or anyone working through the desktop bridge): pushing is
+    blocked — commit with Huy's identity and hand Huy the push command + PR title/body.
 - **Fresh code first**: `git fetch`, check the local branch is current, list unmerged remote
   branches before judging what exists.
 - **Decisions are Huy's**: anything ambiguous, irreversible, or out of scope → ask, with a
