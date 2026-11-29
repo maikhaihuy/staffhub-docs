@@ -1,7 +1,7 @@
 # P2 Weekly schedule lifecycle
 
-Status: draft (open questions Q1–Q8 waiting for Huy)
-Repo(s): backend (frontend follows in P2/P3-FE `manager-weekly-scheduling-ui`)
+Status: draft (Q1–Q4, Q6–Q8 answered 2026-11-29; Q5 still open)
+Repo(s): backend, **two PRs**: P2a then P2b (frontend follows in P2/P3-FE `manager-weekly-scheduling-ui`)
 Owner: Ben · Source: [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md) § P2
 
 ## Why
@@ -35,9 +35,13 @@ are on `develop`.
 
 ## Scope
 
-1. **Schema** — `MasterShift.publishedAt DateTime?`, `MasterShift.isClosed Boolean @default(false)`,
-   `SubShift.isClosed Boolean @default(false)`, `Assignment.plannedStartTime / plannedEndTime DateTime?`
-   (floating wall-clock convention; null = whole khung). Migration backfill per Q8.
+Split into two PRs (Q7). **P2a** = items 1–6 (`weekly-schedule-lifecycle`); **P2b** = items 7–8
+(`availability-deadline-and-planned-window`), built on P2a's `isClosed`.
+
+1. **Schema** — P2a: `MasterShift.publishedAt DateTime?` (null = Nháp; `status` stays `ACTIVE` as
+   today), `MasterShift.isClosed Boolean @default(false)`, `SubShift.isClosed Boolean @default(false)`.
+   P2b: `Assignment.plannedStartTime / plannedEndTime DateTime?` (floating wall-clock convention;
+   null = whole khung). No backfill: existing rows stay unpublished (Q8).
 2. **Open a week** — `POST /schedules/weeks { branchId, weekStart, masterShiftTemplateId? }`:
    7 days Mon–Sun from the branch template (template id required only if the branch has more than
    one `ACTIVE` template), reuses the existing generation code, skips days that already exist
@@ -95,7 +99,21 @@ are on `develop`.
 D1, D2 (partial windows, no weekday templates), QĐ-08, QĐ-15, QĐ-19, QĐ-26, QĐ-30 (state only),
 QĐ-34, QĐ-37, TT-04 (by manual edit), TT-05.
 
-## Open questions for Huy (recommended option first)
+## Decisions (Huy, 2026-11-29)
+
+- **Q1** `publishedAt` timestamp; `MasterShift.status` untouched (stays `ACTIVE`, as generation sets today).
+- **Q2** Staff see draft day/khung + Nghỉ/Đóng cửa, never assignments of an unpublished day (own included).
+- **Q3** Deadline = Sun 00:00 shop time before `weekStart` (`availabilityCloseHoursBefore = 24`
+  from `weekStart` 00:00); opening = manager opens the week; only staff are blocked; Manager stays
+  read-only on availability. Manager registering on behalf of staff → later (backlog B16).
+- **Q4** Skip a date if the branch already has any MasterShift that date.
+- **Q6** Publish stamps only unpublished days; no unpublish; published days are edited directly,
+  no extra confirmation in the API (every change is audited). The UI shows a warning that the day
+  is already Đã chốt and changes are visible to staff immediately (P2/P3-FE).
+- **Q7** Two PRs: P2a, P2b (see Scope).
+- **Q8** No backfill.
+
+## Open questions for Huy (recommended option first) — original list, kept for history
 
 - **Q1 — How to store Nháp/Đã chốt?** (a) new `publishedAt` timestamp, leave `status` untouched
   (**recommended**: tells *when* and survives re-publish; `status` stays for templates/archiving);
@@ -111,7 +129,7 @@ QĐ-34, QĐ-37, TT-04 (by manual edit), TT-05.
   add/edit registrations on behalf of staff?
 - **Q4 — "Day already exists".** Skip a date if the branch already has *any* MasterShift that date
   (**recommended**), or only one from the same template?
-- **Q5 — Closing a khung/day that already has assignments.** (a) reject (409) until the manager
+- **Q5 — STILL OPEN — Closing (Nghỉ/Đóng cửa) a khung/day that already has assignments.** (a) reject (409) until the manager
   removes them (**recommended**, no silent data loss); (b) auto-delete them; (c) keep them and just
   flag. Reopening is always allowed.
 - **Q6 — Publish semantics.** Publish only stamps days still unpublished; no "unpublish" in P2;
