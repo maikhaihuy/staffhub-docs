@@ -24,5 +24,5 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | `docs/link-staffhub-docs` (both repos) | waiting for PR/merge |
 | P1 `add-branch-staffing-requirements` (backend) | ✅ implemented + verified on DB (unit, e2e, migration diff, seed) — ready for PR/archive |
 | B14 `scope-manager-writes-to-managed-branches` (backend, security) | ✅ merged into `develop`, archived |
-| P1-FE `branch-schedule-settings-ui` (frontend) | 🛠 implemented on `feature/branch-schedule-settings-ui` (`2be1ffb`), tsc/lint clean, manual check pending |
+| P1-FE `branch-schedule-settings-ui` (frontend) | ✅ merged into `develop` (`fbbc569`), archived as `2026-11-29-branch-schedule-settings-ui` |
 | P2–P6 | not started |
