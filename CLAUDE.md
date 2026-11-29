@@ -55,6 +55,13 @@ Confirmed decisions:
   Partial windows (`10-12`) are supported for availability and assignment.
 - **D3** No employee check-in/out for now; the Manager corrects actual hours.
 - **D4** OT approval, OT multiplier ≠ 1 and shift-revenue bonus are deferred.
+- **D5** (2026-11-29, P2) Week lifecycle: Nháp/Đã chốt = `MasterShift.publishedAt` (`status` stays
+  `ACTIVE`); staff see draft days/khung but no assignments until published; publish is one-way,
+  published days are edited directly (audited, UI warns). Registration closes Sun 00:00 shop time
+  before the week (`availabilityCloseHoursBefore = 24` from `weekStart`), staff only; Manager stays
+  read-only on availability (on-behalf registration = B16). Closing a day/khung with assignments is
+  rejected until they are removed. No backfill of existing shifts. Built as two backend PRs (P2a, P2b).
+  Details: [`briefs/P2-weekly-schedule-lifecycle.md`](briefs/P2-weekly-schedule-lifecycle.md).
 
 The sheets' `Quyết định` tab (QĐ-01…QĐ-38, TT-01…TT-11) is the field-tested requirement log;
 proposals cite the QĐ they implement.

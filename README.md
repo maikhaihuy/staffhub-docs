@@ -14,15 +14,16 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | [`backlog.md`](backlog.md) | Open items outside the current plan |
 | [`archive/`](archive/) | Index of older (Aug–Sep 2026) docs with their final status |
 
-## Status (2026-11-28)
+## Status (2026-11-29)
 
 | Item | State |
 |---|---|
-| P0 `fix-shift-generation-timezone` (backend) | ✅ archived on `fix/shift-generation-timezone`, waiting for PR/merge |
-| spec-02 `expose-manager-availability-view` (backend) | code done on branch, unit tests green, waiting for PR/merge |
-| P0b spec-01 + spec-03 (frontend `feature/expose-manager-availability-view`) | code done on branch, `tsc` clean, merge after backend spec-02 is deployed |
+| P0 `fix-shift-generation-timezone` (backend) | ✅ merged into `develop` (`3e95524`) |
+| spec-02 `expose-manager-availability-view` (backend) | ✅ merged into `develop` (`d758d12`) |
+| P0b spec-01 + spec-03 (frontend) | ✅ merged into `develop` (`d9f9ca3`) |
 | `docs/link-staffhub-docs` (both repos) | waiting for PR/merge |
-| P1 `add-branch-staffing-requirements` (backend) | ✅ implemented + verified on DB (unit, e2e, migration diff, seed) — ready for PR/archive |
+| P1 `add-branch-staffing-requirements` (backend) | ✅ merged into `develop` (`101b1d5`) |
 | B14 `scope-manager-writes-to-managed-branches` (backend, security) | ✅ merged into `develop`, archived |
 | P1-FE `branch-schedule-settings-ui` (frontend) | ✅ merged into `develop` (`fbbc569`), archived as `2026-11-29-branch-schedule-settings-ui` |
-| P2–P6 | not started |
+| P2 `weekly-schedule-lifecycle` (backend, Ben) | ✅ brief [`briefs/P2-weekly-schedule-lifecycle.md`](briefs/P2-weekly-schedule-lifecycle.md) ready — Ben to start P2a, then P2b |
+| P3–P6 | not started |
