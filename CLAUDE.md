@@ -24,7 +24,7 @@ is dead). Zalo is only an optional login identity; password login is primary.
 
 ## Team roles
 
-Work is split across Claude conversations, one role each (BA/PO, Backend dev, Frontend dev, QA),
+Work is split across Claude conversations, one role each — Blaise (BA/PO), Ben (Backend/Architect), Pippo (Frontend/Designer), Quin (QA),
 coordinating through this repo. Each conversation starts by reading its file in
 [`roles/`](roles/README.md), which also defines who may edit which file.
 

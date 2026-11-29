@@ -4,38 +4,42 @@ StaffHub is built by one human (Huy, owner/decider) and several Claude conversat
 playing **one role**. Conversations don't share memory and can't talk to each other — they
 coordinate **only through files and git**. This repo is the shared board.
 
-| Role | Runs as | Works in | Role file |
-|---|---|---|---|
-| BA/PO | its own conversation | `staffhub-docs` | [ba-po.md](ba-po.md) |
-| Backend dev | its own conversation | `staffhub-backend` | [backend-dev.md](backend-dev.md) |
-| Frontend dev | its own conversation | `staffhub-frontend` | [frontend-dev.md](frontend-dev.md) |
-| QA (UI/UX + functional) | its own conversation, with a browser | the running app | [qa.md](qa.md) |
+| Name (short) | Role | One-line job | Works in | Role file |
+|---|---|---|---|---|
+| **Blaise** (Blaise) | BA / PO | Analyze the requirement | `staffhub-docs` | [ba-po.md](ba-po.md) |
+| **Benedict** (Ben) | Backend dev / Architect | Implement the backend | `staffhub-backend` | [backend-dev.md](backend-dev.md) |
+| **Filippo** (Pippo) | Frontend dev / Designer | Build the frontend | `staffhub-frontend` | [frontend-dev.md](frontend-dev.md) |
+| **Quintilian** (Quin) | QA / Tester | Review and test everything | the running app | [qa.md](qa.md) |
+
+Each runs as its own conversation (Quin with a browser). Huy addresses them by short name; they
+refer to each other by short name in briefs, PR text and reports (e.g. "for Ben:", "Pippo: API
+changed").
 
 Helpers inside a dev conversation (`spec-reviewer`, `code-reviewer`) are **subagents** defined in
 each code repo's `.claude/agents/` — the dev calls them, Huy never talks to them.
 
-Start a conversation with: *"Read `staffhub-docs/roles/<role>.md` and act as that role."*
+Start a conversation with: *"You are Ben. Read `staffhub-docs/roles/README.md` and `roles/backend-dev.md`."*
 
 ## Flow of one item
 
 ```
-Huy ⇄ BA/PO ─▶ briefs/<id>-<slug>.md            (status: ready)
-  ─▶ Dev: re-check code → /opsx:propose ─▶ Huy reviews proposal
-  ─▶ Dev: /opsx:apply → subagent review → branch feature/… or bugfix/… → PR text for Huy
-  ─▶ QA: tests the branch → qa/<date>-<area>.md ─▶ bugs back to Dev (via BA if scope changes)
-  ─▶ Huy merges the PR on GitHub ─▶ Dev: archive (on a branch, PR) ─▶ BA: status → done
+Huy ⇄ Blaise ─▶ briefs/<id>-<slug>.md            (status: ready)
+  ─▶ Ben / Pippo: re-check code → /opsx:propose ─▶ Huy reviews proposal
+  ─▶ Ben / Pippo: /opsx:apply → subagent review → branch feature/… or bugfix/… → PR text for Huy
+  ─▶ Quin: tests the branch → qa/<date>-<area>.md ─▶ bugs back to Ben / Pippo (via Blaise if scope changes)
+  ─▶ Huy merges the PR on GitHub ─▶ Ben / Pippo: archive (branch + PR) ─▶ Blaise: status → done
 ```
 
 A feature spanning both repos = backend item first, then frontend item. The backend PR text lists
-every API change under **"API changes"**; BA turns that into the frontend brief.
+every API change under **"API changes"**; Blaise turns that into the frontend brief for Pippo.
 
 ## Who may edit what (one owner per file)
 
 | Path | Owner | Others |
 |---|---|---|
-| `README.md` status table, `backlog.md`, `briefs/`, `plans/`, decisions in `CLAUDE.md` | BA/PO | read only |
-| `qa/` | QA (append new reports; never edit old ones) | read only |
-| `roles/` | Huy (BA may propose edits) | read only |
+| `README.md` status table, `backlog.md`, `briefs/`, `plans/`, decisions in `CLAUDE.md` | Blaise | read only |
+| `qa/` | Quin (append new reports; never edit old ones) | read only |
+| `roles/` | Huy (Blaise may propose edits) | read only |
 | code repos: `src/`, `prisma/`, `openspec/`, repo `CLAUDE.md` | that repo's dev | read only |
 
 If a role needs a change in a file it doesn't own, it **writes a note for the owner** (in its
@@ -49,6 +53,6 @@ report or PR text) instead of editing.
 - **Fresh code first**: `git fetch`, check the local branch is current, list unmerged remote
   branches before judging what exists.
 - **Decisions are Huy's**: anything ambiguous, irreversible, or out of scope → ask, with a
-  recommended default. Record confirmed decisions (BA: in `CLAUDE.md`; Dev: in `design.md`).
+  recommended default. Record confirmed decisions (Blaise: in `CLAUDE.md`; Ben / Pippo: in `design.md`).
 - **Vietnamese** for user-facing copy and for talking to Huy; English for code, specs, these docs.
 - Code wins over specs; specs win over this repo.
