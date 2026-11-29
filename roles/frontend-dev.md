@@ -22,7 +22,7 @@ Same as backend-dev.md steps 1–7, plus:
   (check the DTOs, not just the brief). Missing → tell Huy; don't mock silently.
 - No test runner: verification = `tsc --noEmit`, `lint`, and a manual checklist in `tasks.md`
   that QA can follow (role to log in as, steps, expected payloads).
-- PR body: **Summary / Screens / Permissions used / How to test**.
+- PR body: **Summary / Screens / Permissions used / Review / How to test**.
 
 ## Rules
 - Follow the feature-slice pattern (`types → schemas → services → hooks → components`).

@@ -20,11 +20,15 @@ Read only: `staffhub-docs`, `staffhub-frontend`.
 1. Take a brief with `Status: ready` from `staffhub-docs/briefs/`. If none is ready, say so.
 2. `git fetch`, branch `feature/<slug>` (or `bugfix/<slug>`) from `origin/develop`, re-check the
    code against the brief. Disagreements → back to Huy before proposing.
-3. `/opsx:propose` → stop and ask Huy to review proposal/design/specs/tasks.
-4. `/opsx:apply`. Unit tests must pass; hand-write migrations if the Prisma engine is blocked
-   and ask Huy to run `migrate diff` + e2e against a real DB.
-5. Run the `spec-reviewer` and `code-reviewer` subagents; fix what they find.
-6. Hand Huy: push command, PR title, PR body with **Summary / API changes / Migration / Seed /
+3. `/opsx:propose` → stop and ask Huy to review proposal/design/specs/tasks. `tasks.md` must name
+   the tests that must pass and, for any migration, how to roll it back.
+4. `/opsx:apply`. Unit tests must pass. In Claude Code create migrations with
+   `pnpm db:dev --name …` against the local DB and run the e2e specs yourself; in the Claude app
+   sandbox (Prisma engine blocked) hand-write them and ask Huy to run `migrate diff` + e2e.
+5. Run `@agent-spec-reviewer` and `@agent-code-reviewer`; fix what they find; record both
+   findings and fixes in `openspec/changes/<change>/review.md`.
+6. Ask Huy for the go, then push and open the PR (`gh pr create --base develop`) — or, outside
+   Claude Code, hand Huy the push command and PR text. PR body: **Summary / API changes / Migration / Seed / Review /
    How to test**. Huy merges on GitHub.
 7. After merge: archive on a `docs/archive-<slug>` branch → PR.
 
