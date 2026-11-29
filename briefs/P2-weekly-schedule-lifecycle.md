@@ -1,6 +1,6 @@
 # P2 Weekly schedule lifecycle
 
-Status: draft (Q1–Q4, Q6–Q8 answered 2026-11-29; Q5 still open)
+Status: ready (all open questions answered by Huy 2026-11-29) — next: Ben, P2a
 Repo(s): backend, **two PRs**: P2a then P2b (frontend follows in P2/P3-FE `manager-weekly-scheduling-ui`)
 Owner: Ben · Source: [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md) § P2
 
@@ -52,7 +52,8 @@ Split into two PRs (Q7). **P2a** = items 1–6 (`weekly-schedule-lifecycle`); **
 4. **Publish** — `POST /schedules/weeks/:weekStart/publish?branchId=` sets `publishedAt` on every
    unpublished day of that week (Q6); one `AuditLog` row.
 5. **Close** — `PATCH /master-shifts/:id/closed { isClosed }`, `PATCH /sub-shifts/:id/closed { isClosed }`,
-   audited, branch-scoped like other Manager writes (Q5).
+   audited, branch-scoped like other Manager writes; rejected with 409 while the day/khung still has
+   assignments (Q5).
 6. **Staff visibility** — Employee does not see assignments of unpublished days (theirs or
    others') in any read path; day/khung structure and closed flags stay visible so they can
    register (Q2).
@@ -93,6 +94,7 @@ Split into two PRs (Q7). **P2a** = items 1–6 (`weekly-schedule-lifecycle`); **
 - **Membership.** Dũng works only at Tân Tạo; registering on an NVL khung → 403.
 - **Nghỉ / Đóng cửa.** Manager closes Tối of Thu 10/12 → `isClosed = true`; registering on it → 4xx;
   the week payload shows the khung closed. Closing Fri 11/12 marks the day closed (QĐ-27 style).
+  Closing Tối of Wed 09/12 while An and Bình are assigned → 409; after removing both → 200.
 
 ## Decisions implemented
 
@@ -107,6 +109,8 @@ QĐ-34, QĐ-37, TT-04 (by manual edit), TT-05.
   from `weekStart` 00:00); opening = manager opens the week; only staff are blocked; Manager stays
   read-only on availability. Manager registering on behalf of staff → later (backlog B16).
 - **Q4** Skip a date if the branch already has any MasterShift that date.
+- **Q5** Closing a day/khung that still has assignments → 409 with a Vietnamese message
+  ("Khung đã có người, gỡ phân ca trước khi đóng"); the manager removes them first. Reopening is always allowed.
 - **Q6** Publish stamps only unpublished days; no unpublish; published days are edited directly,
   no extra confirmation in the API (every change is audited). The UI shows a warning that the day
   is already Đã chốt and changes are visible to staff immediately (P2/P3-FE).
@@ -129,7 +133,7 @@ QĐ-34, QĐ-37, TT-04 (by manual edit), TT-05.
   add/edit registrations on behalf of staff?
 - **Q4 — "Day already exists".** Skip a date if the branch already has *any* MasterShift that date
   (**recommended**), or only one from the same template?
-- **Q5 — STILL OPEN — Closing (Nghỉ/Đóng cửa) a khung/day that already has assignments.** (a) reject (409) until the manager
+- **Q5 — Closing (Nghỉ/Đóng cửa) a khung/day that already has assignments.** (a) reject (409) until the manager
   removes them (**recommended**, no silent data loss); (b) auto-delete them; (c) keep them and just
   flag. Reopening is always allowed.
 - **Q6 — Publish semantics.** Publish only stamps days still unpublished; no "unpublish" in P2;

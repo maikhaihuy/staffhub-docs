@@ -25,5 +25,5 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | P1 `add-branch-staffing-requirements` (backend) | ✅ merged into `develop` (`101b1d5`) |
 | B14 `scope-manager-writes-to-managed-branches` (backend, security) | ✅ merged into `develop`, archived |
 | P1-FE `branch-schedule-settings-ui` (frontend) | ✅ merged into `develop` (`fbbc569`), archived as `2026-11-29-branch-schedule-settings-ui` |
-| P2 `weekly-schedule-lifecycle` (backend, Ben) | 📝 brief [`briefs/P2-weekly-schedule-lifecycle.md`](briefs/P2-weekly-schedule-lifecycle.md) draft — waiting for Huy on Q1–Q8 |
+| P2 `weekly-schedule-lifecycle` (backend, Ben) | ✅ brief [`briefs/P2-weekly-schedule-lifecycle.md`](briefs/P2-weekly-schedule-lifecycle.md) ready — Ben to start P2a, then P2b |
 | P3–P6 | not started |
