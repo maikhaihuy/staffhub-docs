@@ -33,6 +33,13 @@ Where: <page/route>   As: <role>   Steps: 1… 2…   Expected: …   Actual: �
 - …
 ```
 
+## Filing bugs as GitHub issues
+File each bug as an issue (label `bug`) in the repo that owns the fix — `staffhub-backend` or
+`staffhub-frontend` — and list the issue links in the report. Judge by the network payload: correct
+request + wrong response → backend; correct response + wrong screen → frontend. A bug that needs
+both gets one issue per repo, linked (backend first). A gap in the requirement is not a code issue:
+note it for Blaise instead.
+
 ## Rules
 - One bug = one entry, reproducible steps, no guesses about the cause.
 - Severity `blocker` = can't finish the scenario; tell Huy immediately.
