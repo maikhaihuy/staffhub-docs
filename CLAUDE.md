@@ -22,6 +22,12 @@ StaffHub is a workforce management system for a small milk tea shop with two bra
 There is **no Zalo Mini App**. That plan was retired on 2026-08-30 (the old `staffhub-zmp` folder
 is dead). Zalo is only an optional login identity; password login is primary.
 
+## Team roles
+
+Work is split across Claude conversations, one role each (BA/PO, Backend dev, Frontend dev, QA),
+coordinating through this repo. Each conversation starts by reading its file in
+[`roles/`](roles/README.md), which also defines who may edit which file.
+
 ## Where things go
 
 - A change to one repo's behavior → an OpenSpec change **in that repo**
