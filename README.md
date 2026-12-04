@@ -32,4 +32,5 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | `remove-stale-openspec-changes` (backend) | ✅ merged (`f2b1237`) |
 | P2b-FE partial windows `10-12` (frontend, Pippo) | 📝 brief [`briefs/P2b-FE-partial-windows.md`](briefs/P2b-FE-partial-windows.md) ready — Pippo to start; then B20 for Ben |
 | Ops: platform decided (Dom, D-ops-1) | 📝 not deployed yet — first plan pending in `ops/plans/` |
-| P3–P6 | not started |
+| P3 `schedule-rule-validation` (backend, Ben) | 📝 brief [`briefs/P3-schedule-rule-validation.md`](briefs/P3-schedule-rule-validation.md) draft — waiting for Huy on Q1–Q5 |
+| P4–P6 | not started |
