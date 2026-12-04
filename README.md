@@ -26,9 +26,10 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | B14 `scope-manager-writes-to-managed-branches` (backend, security) | ✅ merged into `develop`, archived |
 | P1-FE `branch-schedule-settings-ui` (frontend) | ✅ merged into `develop` (`fbbc569`), archived as `2026-11-29-branch-schedule-settings-ui` |
 | P2a `weekly-schedule-lifecycle` (backend, Ben) | ✅ merged (`658ec51`), archived (`8364daa`) — no QA report yet. Brief: [`briefs/P2-weekly-schedule-lifecycle.md`](briefs/P2-weekly-schedule-lifecycle.md) |
-| P2b `availability-deadline-and-planned-window` (backend, Ben) | ✅ merged (`9852aec`, review fixes `081e62a`), archived (`2dc7e48`) — no QA report yet. API changes → follow-up FE brief P2b-FE (to write) |
+| P2b `availability-deadline-and-planned-window` (backend, Ben) | ✅ merged (`9852aec`, review fixes `081e62a`), archived (`2dc7e48`) — no QA report yet. API changes → FE brief P2b-FE |
 | P2-FE `manager-weekly-scheduling` (frontend, Pippo) | 🧪 merged into `develop` (`c05f7f6`, fixes `ac03e4f`, `2004926`); OpenSpec change still open: task 1.3 (spec delta after B15 archive) and 6.4 (manual QA) pending. Brief: [`briefs/P2-FE-manager-weekly-scheduling.md`](briefs/P2-FE-manager-weekly-scheduling.md) |
 | B15 staff see manager nav (frontend) | ✅ merged, archived (`cf133df`), QA passed ([`qa/2026-12-04-b15-staff-nav.md`](qa/2026-12-04-b15-staff-nav.md)) |
 | `remove-stale-openspec-changes` (backend) | ✅ merged (`f2b1237`) |
+| P2b-FE partial windows `10-12` (frontend, Pippo) | 📝 brief [`briefs/P2b-FE-partial-windows.md`](briefs/P2b-FE-partial-windows.md) draft — waiting for Huy on Q1–Q3 (from Quin's P2-FE test) |
 | Ops: platform decided (Dom, D-ops-1) | 📝 not deployed yet — first plan pending in `ops/plans/` |
 | P3–P6 | not started |
