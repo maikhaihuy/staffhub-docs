@@ -1,6 +1,6 @@
 # P3 Schedule rule validation (warnings)
 
-Status: draft (Q2–Q5 answered 2026-12-05; Q1 still open)
+Status: ready (Q1–Q5 answered by Huy 2026-12-05) — next: Ben
 Repo(s): backend (frontend P3-FE warnings panel follows, written after this PR's "API changes")
 Owner: Ben · Source: [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md) § P3
 
@@ -59,7 +59,7 @@ function is the base for auto-suggest later (M5).
    - `OVER_CAPACITY` — more assignments in the khung than `maxAssignments` (when set).
 5. No soft / info rules (Q5). Fairness of hours stays in the P2-FE hours footer.
 6. Messages in Vietnamese with names and times, e.g. "Chưa đăng ký: An – Sáng T2 07/12",
-   "Thiếu người: Sáng T2 07/12 08:00–10:00 có 1/2", "Thử việc không có người cũ: Bình 16:00–18:00 T3 08/12".
+   "Thiếu người: Sáng T2 07/12 08:00–10:00 có 1/2", "Thử việc không có nhân viên chính thức đi kèm: Bình 16:00–18:00 T3 08/12".
 
 ## Out of scope
 
@@ -89,6 +89,12 @@ D2, D5, QĐ-08, QĐ-15, QĐ-18, QĐ-20, QĐ-24, QĐ-38, TT-01, TT-04 (via the ed
 
 ## Decisions (Huy, 2026-12-05)
 
+- **Q1** "Người cũ" = anyone not in probation on that date (`officialStartDate ≤ date`, or no probation
+  dates) and not terminated; probation = `probationStartDate ≤ date < officialStartDate` (or no official
+  date yet). Huy would *prefer* longer-tenured staff alongside a probation employee, but that preference
+  is skipped for now (no soft rules, Q5). UI/messages say "nhân viên chính thức", not "người cũ"
+  (avoids reading it as "đã nghỉ việc").
+
 - **Q2** `MAX_KHUNG_PER_DAY` counts only the khung of the branch being validated.
 - **Q3** Headcount and coverage are checked minute by minute (partial windows count only for their window).
 - **Q4** Red warnings never block Chốt lịch; the manager may publish a short-staffed week on purpose.
@@ -97,7 +103,7 @@ D2, D5, QĐ-08, QĐ-15, QĐ-18, QĐ-20, QĐ-24, QĐ-38, TT-01, TT-04 (via the ed
 
 ## Open questions for Huy (recommended option first) — original list, kept for history
 
-- **Q1 — STILL OPEN — Who counts as "người cũ" for a probation employee?** (Source: QĐ-20 luật cứng (1) "người thử việc phải đi cùng ít nhất 1 người cũ"; TT-07 (2) "suốt giờ làm của người thử việc luôn có ít nhất 1 người cũ cùng có mặt". Huy asked 2026-12-05 whether it means a terminated employee — clarification pending.) Anyone not in probation on that date:
+- **Q1 — Who counts as "người cũ" for a probation employee?** (Source: QĐ-20 luật cứng (1) "người thử việc phải đi cùng ít nhất 1 người cũ"; TT-07 (2) "suốt giờ làm của người thử việc luôn có ít nhất 1 người cũ cùng có mặt". Huy asked 2026-12-05 whether it means a terminated employee — clarification pending.) Anyone not in probation on that date:
   `officialStartDate ≤ date`, or no probation dates at all (**recommended**); the probation period is
   `probationStartDate ≤ date < officialStartDate` (or no official date yet). OK?
 - **Q2 — Max khung per day across branches?** Count only the khung **in this branch** (**recommended**:

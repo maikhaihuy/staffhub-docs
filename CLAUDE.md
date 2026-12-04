@@ -65,6 +65,10 @@ Confirmed decisions:
 - **D6** (2026-12-04, P2b-FE) Staff can always register part of a khung (Vào / Ra dropdowns, 30-minute
   steps); the per-branch `allowCustomAvailabilityTime` setting is removed (B20). Staff see a fixed
   deadline line ("hết Thứ 7 trước tuần làm"), no per-branch deadline API for now.
+- **D7** (2026-12-05, P3) Schedule rules are warnings only (all "hard"/red, none block Chốt lịch; a
+  short-staffed week may be published on purpose). Headcount/coverage checked minute by minute;
+  max khung/day counted per branch; probation employee needs a non-probation colleague present the
+  whole time ("nhân viên chính thức"; seniority preference skipped). No soft rules for now.
 
 The sheets' `Quyết định` tab (QĐ-01…QĐ-38, TT-01…TT-11) is the field-tested requirement log;
 proposals cite the QĐ they implement.
