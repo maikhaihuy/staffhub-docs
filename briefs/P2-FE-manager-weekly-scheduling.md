@@ -1,6 +1,6 @@
 # P2-FE Manager weekly scheduling screen
 
-Status: draft (open questions Q1–Q5 waiting for Huy)
+Status: draft (Q2–Q5 answered 2026-12-04; Q1 still open)
 Repo(s): frontend
 Owner: Pippo · Builds on backend P2a `weekly-schedule-lifecycle` (merged, `develop` @ `a0b784c`)
 Source: [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md) § P2/P3-FE,
@@ -96,17 +96,25 @@ Frontend `develop` @ `90e7bed`:
   Removing An afterwards shows the "Lịch đã chốt" banner and takes effect.
 - **Scope.** A manager of NVL sees only the NVL tab; a staff account has no menu entry and gets 403
   on the route.
-- **Phone.** At 390 px wide the manager can open, assign, close and publish without horizontal
-  scrolling of the whole page (Q4).
+- **Phone.** At 390 px wide the manager can open, assign, close and publish; the grid scrolls
+  horizontally inside its own container with the day column sticky, the page itself does not (Q4).
 
 ## Decisions implemented
 
 D1, D2, D5 (P2 Q1–Q8), QĐ-08, QĐ-15, QĐ-16 (display only), QĐ-19 (display), QĐ-20 (hours balance by eye),
 QĐ-26, QĐ-30, QĐ-34, QĐ-37, TT-04 (manager edits the draft), TT-05.
 
-## Open questions for Huy (recommended option first)
+## Decisions (Huy, 2026-12-04)
 
-- **Q1 — Where does the screen live?** (a) rebuild **`/rosters`** as the week screen (both tabs) and
+- **Q2** Picker: registered people first with their `x` / `10-12`, then the branch's other staff
+  labelled "Chưa đăng ký"; people past their termination date hidden.
+- **Q3** Confirm dialog before Chốt lịch: "Chốt lịch tuần 07/12 – 13/12? Nhân viên sẽ thấy lịch ngay."
+- **Q4** Phone: the same grid, scrolling horizontally (day column sticky), not a one-day view.
+- **Q5** Tab Đăng ký rows: all active staff of the branch A→Z, including people with no registration.
+
+## Open questions for Huy (recommended option first) — original list, kept for history
+
+- **Q1 — STILL OPEN — Where does the screen live?** (a) rebuild **`/rosters`** as the week screen (both tabs) and
   turn `/availabilities` into a redirect to its Đăng ký tab; remove the spec-03 card list and old
   `WeeklyScheduleView` (**recommended**: one place for the manager, `/schedules` already points there);
   (b) new route, keep the old screens for a while.
