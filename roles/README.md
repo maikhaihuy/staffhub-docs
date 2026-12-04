@@ -10,6 +10,7 @@ coordinate **only through files and git**. This repo is the shared board.
 | **Benedict** (Ben) | Backend dev / Architect | Implement the backend | `staffhub-backend` | [backend-dev.md](backend-dev.md) |
 | **Filippo** (Pippo) | Frontend dev / Designer | Build the frontend | `staffhub-frontend` | [frontend-dev.md](frontend-dev.md) |
 | **Quintilian** (Quin) | QA / Tester | Review and test everything | the running app | [qa.md](qa.md) |
+| **Dominic** (Dom) | DevOps / Release | Ship it safely and keep it running | CI/CD, cloud, `ops/` | [devops.md](devops.md) |
 
 Each runs as its own conversation (Quin with a browser). Huy addresses them by short name; they
 refer to each other by short name in briefs, PR text and reports (e.g. "for Ben:", "Pippo: API
@@ -20,9 +21,10 @@ each code repo's `.claude/agents/` — the dev calls them, Huy never talks to th
 
 Starting a role:
 - **Claude Code** (VS Code or terminal, opened in the code repo): type `/ben <task>` in
-  staffhub-backend, `/pippo <task>` or `/quin <what to test>` in staffhub-frontend. The command
+  staffhub-backend, `/pippo <task>` or `/quin <what to test>` in staffhub-frontend, `/dom <task>` in either. The command
   loads the role files. `.claude/settings.json` gives the session read access to `../staffhub-docs`.
-  One session per item — start a fresh one for the next item.
+  One session per item — start a fresh one for the next item. Easiest: open
+  `staffhub-docs/staffhub.code-workspace` in VS Code — all three repos in one window.
 - **Claude app** (Blaise): *"You are Blaise. Read `staffhub-docs/roles/README.md` and
   `roles/ba-po.md`."*
 
@@ -52,6 +54,7 @@ the middle stages instead of a separate spec library.
 | Build — plan + diff | `tasks.md`: ordered steps, **tests that must pass**, **rollback** (for migrations) → code | Ben / Pippo | — |
 | Test — evidence | test / tsc / lint output in the PR body; QA report `qa/<date>-<area>.md` | Ben / Pippo, Quin | reads blockers |
 | Review — findings | `openspec/changes/<change>/review.md` (spec-reviewer + code-reviewer findings and what was fixed), summary in the PR | Ben / Pippo | **merges**; extra care for auth/permissions, migrations, payroll |
+| Release — deploy | staging on merge to `develop`, production via release PR `develop → main`; `ops/runbook.md` | Dom | approves production deploys |
 | Maintain — feedback | `backlog.md` (from QA, Sentry, the sheet parallel run) → new brief | Blaise | prioritises |
 
 `review.md` is archived with the change, so every merged change carries its own audit trail:
@@ -64,8 +67,10 @@ what was asked (brief) → what was agreed (spec) → what was built (tasks) →
 |---|---|---|
 | `README.md` status table, `backlog.md`, `briefs/`, `plans/`, decisions in `CLAUDE.md` | Blaise | read only |
 | `qa/` | Quin (append new reports; never edit old ones) | read only |
+| `ops/` | Dom | read only |
+| code repos: `.github/workflows/`, `Dockerfile`, `.dockerignore`, `deploy/`, deploy-only build config | Dom | read only |
 | `roles/` | Huy (Blaise may propose edits) | read only |
-| code repos: `src/`, `prisma/`, `openspec/`, repo `CLAUDE.md` | that repo's dev | read only |
+| code repos: everything else (`src/`, `prisma/`, `openspec/`, repo `CLAUDE.md`) | that repo's dev | read only |
 
 If a role needs a change in a file it doesn't own, it **writes a note for the owner** (in its
 report or PR text) instead of editing.
