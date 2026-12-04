@@ -1,6 +1,6 @@
 # P2-FE Manager weekly scheduling screen
 
-Status: draft (Q2–Q5 answered 2026-12-04; Q1 still open)
+Status: ready (all open questions answered by Huy 2026-12-04) — next: Pippo
 Repo(s): frontend
 Owner: Pippo · Builds on backend P2a `weekly-schedule-lifecycle` (merged, `develop` @ `a0b784c`)
 Source: [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md) § P2/P3-FE,
@@ -47,7 +47,7 @@ Frontend `develop` @ `90e7bed`:
 
 ## Scope
 
-1. **Week screen** for Admin/Manager (route per Q1): branch tabs (managed branches only) +
+1. **Week screen** for Admin/Manager at `/rosters` (Q1): branch tabs (managed branches only) +
    week navigator (Mon–Sun). Status chip per week: **Chưa mở** (no days) / **Nháp** / **Đã chốt**
    (all days published) / **Chốt một phần** (some days). Shows the registration deadline and whether
    registration is closed.
@@ -106,6 +106,10 @@ QĐ-26, QĐ-30, QĐ-34, QĐ-37, TT-04 (manager edits the draft), TT-05.
 
 ## Decisions (Huy, 2026-12-04)
 
+- **Q1** Rebuild `/rosters` as the week screen (tabs Đăng ký + Lịch); `/availabilities` redirects to
+  its Đăng ký tab; remove the spec-03 card list and the old `WeeklyScheduleView`; `/schedules` keeps
+  redirecting to `/rosters`. One menu entry.
+
 - **Q2** Picker: registered people first with their `x` / `10-12`, then the branch's other staff
   labelled "Chưa đăng ký"; people past their termination date hidden.
 - **Q3** Confirm dialog before Chốt lịch: "Chốt lịch tuần 07/12 – 13/12? Nhân viên sẽ thấy lịch ngay."
@@ -114,7 +118,7 @@ QĐ-26, QĐ-30, QĐ-34, QĐ-37, TT-04 (manager edits the draft), TT-05.
 
 ## Open questions for Huy (recommended option first) — original list, kept for history
 
-- **Q1 — STILL OPEN — Where does the screen live?** (a) rebuild **`/rosters`** as the week screen (both tabs) and
+- **Q1 — Where does the screen live?** (a) rebuild **`/rosters`** as the week screen (both tabs) and
   turn `/availabilities` into a redirect to its Đăng ký tab; remove the spec-03 card list and old
   `WeeklyScheduleView` (**recommended**: one place for the manager, `/schedules` already points there);
   (b) new route, keep the old screens for a while.

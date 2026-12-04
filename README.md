@@ -27,7 +27,7 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | P1-FE `branch-schedule-settings-ui` (frontend) | ✅ merged into `develop` (`fbbc569`), archived as `2026-11-29-branch-schedule-settings-ui` |
 | P2a `weekly-schedule-lifecycle` (backend, Ben) | ✅ merged into `develop` (`658ec51`, review fixes `d58073c`) — OpenSpec change **not archived yet**; not QA-tested yet. Brief: [`briefs/P2-weekly-schedule-lifecycle.md`](briefs/P2-weekly-schedule-lifecycle.md) |
 | P2b `availability-deadline-and-planned-window` (backend, Ben) | not started — next for Ben |
-| P2-FE `manager-weekly-scheduling` (frontend, Pippo) | 📝 brief [`briefs/P2-FE-manager-weekly-scheduling.md`](briefs/P2-FE-manager-weekly-scheduling.md) draft — Q2–Q5 decided, waiting for Huy on Q1 |
+| P2-FE `manager-weekly-scheduling` (frontend, Pippo) | ✅ brief [`briefs/P2-FE-manager-weekly-scheduling.md`](briefs/P2-FE-manager-weekly-scheduling.md) ready — Pippo to start |
 | B15 staff see manager nav (frontend) | ✅ merged into `develop` (`d50a207`) — OpenSpec change `fix-staff-sees-manager-nav` not archived yet |
 | `docs/remove-stale-openspec-changes` (backend) | pushed, waiting for PR/merge (drops B1–B3 proposal folders) |
 | P3–P6 | not started |
