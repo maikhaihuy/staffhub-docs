@@ -1,6 +1,6 @@
 # P2-FE Manager weekly scheduling screen
 
-Status: ready (all open questions answered by Huy 2026-12-04) — next: Pippo
+Status: done (merged; 6.4 passed 2026-12-05 after #46; archive PR pending)
 Repo(s): frontend
 Owner: Pippo · Builds on backend P2a `weekly-schedule-lifecycle` (merged, `develop` @ `a0b784c`)
 Source: [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md) § P2/P3-FE,
