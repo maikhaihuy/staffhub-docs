@@ -1,6 +1,6 @@
 # P3 Schedule rule validation (warnings)
 
-Status: draft (open questions Q1–Q5 waiting for Huy)
+Status: draft (Q2–Q5 answered 2026-12-05; Q1 still open)
 Repo(s): backend (frontend P3-FE warnings panel follows, written after this PR's "API changes")
 Owner: Ben · Source: [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md) § P3
 
@@ -36,10 +36,11 @@ function is the base for auto-suggest later (M5).
    branch scope as `GET /schedules/weeks/:weekStart` (Admin, Manager of the branch). Week not opened
    → `[]` (not 404), so the UI can call it unconditionally.
    ```
-   { level: 'hard' | 'soft' | 'info', code, date (YYYY-MM-DD), subShiftId?, employeeId?,
+   { level: 'hard', code, date (YYYY-MM-DD), subShiftId?, employeeId?,
      from?, to? (floating times, for coverage gaps), message (Vietnamese) }
    ```
-   Sorted by date, then khung start, then level (hard first).
+   Sorted by date, then khung start. `level` is always `hard` for now (Q5: no soft rules); the field
+   stays so soft rules can be added later without an API change.
 2. A **pure function** `validateWeek(input) → ScheduleWarning[]` (no Prisma inside), input built by the
    service from one load. Unit tests from real sheet weeks (made-up names).
 3. "Present" = an assignment's planned window, or the whole khung when it has none. Closed days and
@@ -56,13 +57,14 @@ function is the base for auto-suggest later (M5).
    - `UNDER_COVERAGE` — at some moment of a `CoverageRequirement` window fewer than `minHeadcount`
      present at the branch (QĐ-38); `from/to` = the gap.
    - `OVER_CAPACITY` — more assignments in the khung than `maxAssignments` (when set).
-5. **Soft / info** rules per Q5.
+5. No soft / info rules (Q5). Fairness of hours stays in the P2-FE hours footer.
 6. Messages in Vietnamese with names and times, e.g. "Chưa đăng ký: An – Sáng T2 07/12",
    "Thiếu người: Sáng T2 07/12 08:00–10:00 có 1/2", "Thử việc không có người cũ: Bình 16:00–18:00 T3 08/12".
 
 ## Out of scope
 
-Blocking publish or assign on warnings (Q4); auto-suggest (M5); warnings across branches (an
+Blocking publish or assign on warnings (Q4: red warnings never block; publishing with a short khung
+is the manager's accepted choice); auto-suggest (M5); warnings across branches (an
 employee working both branches the same day, Q2); the frontend panel (P3-FE); payroll rules.
 
 ## Acceptance (made-up names; NVL Sáng 8–12, Trưa 12–16, Tối 16–21:30, định mức 2; CN 10–16 ≥ 3; max 2 khung/day)
@@ -85,9 +87,17 @@ employee working both branches the same day, Q2); the frontend panel (P3-FE); pa
 
 D2, D5, QĐ-08, QĐ-15, QĐ-18, QĐ-20, QĐ-24, QĐ-38, TT-01, TT-04 (via the edited draft), TT-07.
 
-## Open questions for Huy (recommended option first)
+## Decisions (Huy, 2026-12-05)
 
-- **Q1 — Who counts as "người cũ" for a probation employee?** Anyone not in probation on that date:
+- **Q2** `MAX_KHUNG_PER_DAY` counts only the khung of the branch being validated.
+- **Q3** Headcount and coverage are checked minute by minute (partial windows count only for their window).
+- **Q4** Red warnings never block Chốt lịch; the manager may publish a short-staffed week on purpose.
+  (P3-FE: the publish dialog can show "Còn N cảnh báo đỏ".)
+- **Q5** (c) No soft rules for now (no `SPLIT_DAY`, no hours-fairness warning).
+
+## Open questions for Huy (recommended option first) — original list, kept for history
+
+- **Q1 — STILL OPEN — Who counts as "người cũ" for a probation employee?** (Source: QĐ-20 luật cứng (1) "người thử việc phải đi cùng ít nhất 1 người cũ"; TT-07 (2) "suốt giờ làm của người thử việc luôn có ít nhất 1 người cũ cùng có mặt". Huy asked 2026-12-05 whether it means a terminated employee — clarification pending.) Anyone not in probation on that date:
   `officialStartDate ≤ date`, or no probation dates at all (**recommended**); the probation period is
   `probationStartDate ≤ date < officialStartDate` (or no official date yet). OK?
 - **Q2 — Max khung per day across branches?** Count only the khung **in this branch** (**recommended**:
