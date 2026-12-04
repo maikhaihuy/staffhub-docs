@@ -62,6 +62,9 @@ Confirmed decisions:
   read-only on availability (on-behalf registration = B16). Closing a day/khung with assignments is
   rejected until they are removed. No backfill of existing shifts. Built as two backend PRs (P2a, P2b).
   Details: [`briefs/P2-weekly-schedule-lifecycle.md`](briefs/P2-weekly-schedule-lifecycle.md).
+- **D6** (2026-12-04, P2b-FE) Staff can always register part of a khung (Vào / Ra dropdowns, 30-minute
+  steps); the per-branch `allowCustomAvailabilityTime` setting is removed (B20). Staff see a fixed
+  deadline line ("hết Thứ 7 trước tuần làm"), no per-branch deadline API for now.
 
 The sheets' `Quyết định` tab (QĐ-01…QĐ-38, TT-01…TT-11) is the field-tested requirement log;
 proposals cite the QĐ they implement.
