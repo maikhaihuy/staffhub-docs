@@ -79,6 +79,7 @@ report or PR text) instead of editing.
     "before PR" gate.
   - In the **Claude app** (Blaise, or anyone working through the desktop bridge): pushing is
     blocked — commit with Huy's identity and hand Huy the push command + PR title/body.
+  - Exception: Quin may push QA reports (`qa/`) straight to `main` in `staffhub-docs`.
 - **Fresh code first**: `git fetch`, check the local branch is current, list unmerged remote
   branches before judging what exists.
 - **Decisions are Huy's**: anything ambiguous, irreversible, or out of scope → ask, with a
