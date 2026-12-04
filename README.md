@@ -30,6 +30,6 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | P2-FE `manager-weekly-scheduling` (frontend, Pippo) | 🧪 merged into `develop` (`c05f7f6`, fixes `ac03e4f`, `2004926`); OpenSpec change still open: task 1.3 (spec delta after B15 archive) and 6.4 (manual QA) pending. Brief: [`briefs/P2-FE-manager-weekly-scheduling.md`](briefs/P2-FE-manager-weekly-scheduling.md) |
 | B15 staff see manager nav (frontend) | ✅ merged, archived (`cf133df`), QA passed ([`qa/2026-12-04-b15-staff-nav.md`](qa/2026-12-04-b15-staff-nav.md)) |
 | `remove-stale-openspec-changes` (backend) | ✅ merged (`f2b1237`) |
-| P2b-FE partial windows `10-12` (frontend, Pippo) | 📝 brief [`briefs/P2b-FE-partial-windows.md`](briefs/P2b-FE-partial-windows.md) draft — waiting for Huy on Q1–Q3 (from Quin's P2-FE test) |
+| P2b-FE partial windows `10-12` (frontend, Pippo) | 📝 brief [`briefs/P2b-FE-partial-windows.md`](briefs/P2b-FE-partial-windows.md) ready — Pippo to start; then B20 for Ben |
 | Ops: platform decided (Dom, D-ops-1) | 📝 not deployed yet — first plan pending in `ops/plans/` |
 | P3–P6 | not started |

@@ -1,6 +1,6 @@
 # P2b-FE Partial windows (`10-12`) for staff registration and the manager's roster
 
-Status: draft (open questions Q1–Q3 waiting for Huy)
+Status: ready (Q1–Q3 answered by Huy 2026-12-04) — next: Pippo; then backend B20 for Ben
 Repo(s): frontend
 Owner: Pippo · Builds on backend P2b `availability-deadline-and-planned-window` (merged, archived `2dc7e48`)
 and frontend P2-FE `manager-weekly-scheduling` (merged `c05f7f6`).
@@ -34,22 +34,27 @@ works `10-12`). Quin's P2-FE test (2026-12-04) found:
 
 1. **Staff registration** (`/my-availabilities/…`): per khung, "Đăng ký cả khung" or "Một phần"
    → choose Vào / Ra (Q1) inside the khung; an existing registration shows `x` or `10-12` and can be
-   changed (PATCH) or withdrawn (DELETE). Only when the branch allows custom times (Q3).
+   changed (PATCH) or withdrawn (DELETE). Vào / Ra are two dropdowns in 30-minute steps limited to the
+   khung (Q1). Always offered, for every branch (Q3).
 2. **Staff error messages**: show the API's Vietnamese message for `REGISTRATION_CLOSED`,
    `SHIFT_CLOSED`, `BRANCH_NOT_MEMBER`; after `REGISTRATION_CLOSED` the week's buttons are disabled.
-   Deadline text per Q2.
+   A fixed line "Hạn đăng ký: hết Thứ 7 trước tuần làm" above the week (Q2).
 3. **Manager Tab Lịch**: chip shows `Tên` or `Tên 10-12` (QĐ-16 format, `:30` for half hours).
    Picker: picking a registrant with a window pre-fills it (API copies it); the manager can set or
    change a window for anyone (e.g. QĐ-38 third person `10-12`) and clear it back to whole khung
    (PATCH with `null`).
 4. **Hours footer** = planned window when set, else whole khung.
 5. **Staff `/my-calendars`**: own shift shows `Sáng 10:00–12:00` when a planned window is set.
-6. Use the shared floating-time helpers (`getUTCHours`) everywhere — no `getHours()`.
+6. **Remove the "allow custom time" setting** from the branch schedule settings screen
+   (`features/branchScheduleConfig`: form field, schema, default) and stop sending
+   `allowCustomAvailabilityTime` (Q3). Must merge **before** backend B20 drops the field — the backend
+   rejects unknown fields (`forbidNonWhitelisted`).
+7. Use the shared floating-time helpers (`getUTCHours`) everywhere — no `getHours()`.
 
 ## Out of scope
 
 Rule warnings (P3: `OUTSIDE_REGISTERED_WINDOW` etc.), actual hours (P4), manager registering for
-staff (B16), backend enforcement of `allowCustomAvailabilityTime` (backlog B20).
+staff (B16), dropping `allowCustomAvailabilityTime` in the backend (backlog B20, Ben, after this merges).
 
 ## Acceptance (made-up names; NVL Sáng 8–12, Tối 16–21:30)
 
@@ -68,7 +73,14 @@ staff (B16), backend enforcement of `allowCustomAvailabilityTime` (backlog B20).
 
 QĐ-15, QĐ-16, QĐ-38 (manual partial window), D2 (partial windows for availability and assignment), D5.
 
-## Open questions for Huy (recommended option first)
+## Decisions (Huy, 2026-12-04)
+
+- **Q1** Two dropdowns Vào / Ra, 30-minute steps, limited to the khung.
+- **Q2** Keep it simple: fixed deadline line + disable after `REGISTRATION_CLOSED`. No backend change.
+- **Q3** Partial registration is always available; the `allowCustomAvailabilityTime` setting is
+  removed (frontend here, backend B20).
+
+## Open questions for Huy (recommended option first) — original list, kept for history
 
 - **Q1 — How do staff pick a part of a khung?** Two dropdowns Vào / Ra in 30-minute steps limited to
   the khung (**recommended**: no typing errors on a phone, matches `:30` of QĐ-15). Or a text box
