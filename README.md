@@ -14,7 +14,7 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | [`backlog.md`](backlog.md) | Open items outside the current plan |
 | [`archive/`](archive/) | Index of older (Aug–Sep 2026) docs with their final status |
 
-## Status (2026-12-05)
+## Status (2026-12-05, 17:30)
 
 | Item | State |
 |---|---|
@@ -31,7 +31,9 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | frontend #46 khung in wrong rows on "Đăng ký ca" (change `fix-availability-khung-rows`, Pippo) | ✅ done — merged (`867c66b`, `9345e33`), QA retest passed; archived (`9ee7644`) |
 | B15 staff see manager nav (frontend) | ✅ merged, archived (`cf133df`), QA passed ([`qa/2026-12-04-b15-staff-nav.md`](qa/2026-12-04-b15-staff-nav.md)) |
 | `remove-stale-openspec-changes` (backend) | ✅ merged (`f2b1237`) |
-| P2b-FE partial windows `10-12` (frontend, Pippo) | 📝 brief [`briefs/P2b-FE-partial-windows.md`](briefs/P2b-FE-partial-windows.md) ready — Pippo to start; then B20 for Ben |
+| P2b-FE `partial-availability-windows` (frontend, Pippo) | 🧪 merged (`d43b963`, `36d72ee`) — QA + archive pending. Brief: [`briefs/P2b-FE-partial-windows.md`](briefs/P2b-FE-partial-windows.md) |
 | Ops: platform decided (Dom, D-ops-1) | 📝 not deployed yet — first plan pending in `ops/plans/` |
-| P3 `schedule-rule-validation` (backend, Ben) | 📝 brief [`briefs/P3-schedule-rule-validation.md`](briefs/P3-schedule-rule-validation.md) updated for QĐ-39 (headcount table), Q6 open — Ben has a local proposal to re-check |
+| P3 `schedule-rule-validation` (backend, Ben) | 🛠 PR #72 open (`feature/schedule-rule-validation` @ `53d4f78`, incl. QĐ-39 seed config, Q6 = a). Brief: [`briefs/P3-schedule-rule-validation.md`](briefs/P3-schedule-rule-validation.md) |
+| P3-FE `schedule-warnings` (frontend, Pippo) | 📝 brief [`briefs/P3-FE-schedule-warnings.md`](briefs/P3-FE-schedule-warnings.md) draft — waiting for Huy on Q1–Q3; starts after PR #72 merges |
+| B20 + B22 (backend, Ben) | 🛠 local branch `feature/draft-visibility-registration-lock` (12-05) |
 | P4–P6 | not started |

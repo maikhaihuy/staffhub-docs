@@ -69,6 +69,9 @@ Confirmed decisions:
   short-staffed week may be published on purpose). Headcount/coverage checked minute by minute;
   max khung/day counted per branch; probation employee needs a non-probation colleague present the
   whole time ("nhân viên chính thức"; seniority preference skipped). No soft rules for now.
+  NVL staffing follows QĐ-39 (Sáng 8h + 10h, Tối 16h + 18h, Sunday 2 + 1 from 12h at the latest), stored
+  as khung `requiredHeadcount` + `CoverageRequirement` rows; QĐ-38 is now only a preference. A
+  probation employee alone is red for both branches, message "(quản lý đứng kèm?)" (TT-13).
 - **D8** (2026-12-05, supersedes the "staff see no assignments until published" part of D5 / P2 Q2)
   Staff see their own assignments as soon as the manager makes them, draft days included; draft ones
   are shown greyed with a "Nháp – có thể thay đổi" label. Staff may also see their colleagues'

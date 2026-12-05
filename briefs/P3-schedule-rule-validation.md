@@ -1,6 +1,6 @@
 # P3 Schedule rule validation (warnings)
 
-Status: draft again (updated 2026-12-05 for QĐ-39; Q6 waiting for Huy) — Ben: re-read before /opsx:propose
+Status: in progress (backend, `feature/schedule-rule-validation`, PR #72) — QĐ-39 table and Q6 = (a) confirmed by Huy 2026-12-05
 Repo(s): backend (frontend P3-FE warnings panel follows, written after this PR's "API changes")
 Owner: Ben · Source: [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md) § P3
 
@@ -97,7 +97,7 @@ employee working both branches the same day, Q2); the frontend panel (P3-FE); pa
 - Mon Trưa only Chi → `UNDER_HEADCOUNT` 12:00–16:00 "có 1/2".
 - Tue Tối: An whole + Giang `18-21:30` → no warning. Only An → `UNDER_COVERAGE` 18:00–21:30 "có 1/2".
 - Tue Tối: Dung (probation) whole + An `18-21:30` → `PROBATION_WITHOUT_OFFICIAL` 16:00–18:00 for Dung,
-  no headcount warning (16–18 needs 1) — level per Q6 for Tân Tạo.
+  no headcount warning (16–18 needs 1); message ends "(quản lý đứng kèm?)" (Q6).
 - Wed: An on Sáng, Trưa and Tối → one `MAX_KHUNG_PER_DAY` for An.
 - Thu: Bình registered Sáng `10-12`, assigned whole Sáng → `OUTSIDE_REGISTERED_WINDOW`; planned 10–12 → none.
 - Fri: Em assigned, not registered → `NOT_REGISTERED`; Em's `terminationDate` = Fri → also `TERMINATED`.
@@ -125,6 +125,8 @@ D2, D7, QĐ-08, QĐ-15, QĐ-20, QĐ-24, QĐ-39 (replaces QĐ-18; QĐ-38 now soft
 - **Q4** Red warnings never block Chốt lịch; the manager may publish a short-staffed week on purpose.
   (P3-FE: the publish dialog can show "Còn N cảnh báo đỏ".)
 - **Q5** (c) No soft rules for now (no `SPLIT_DAY`, no hours-fairness warning).
+- **QĐ-39 table** (Headcount rules above) confirmed as the NVL configuration; no branch-specific code.
+- **Q6** (a) One red `PROBATION_WITHOUT_OFFICIAL` for both branches; the message ends "(quản lý đứng kèm?)" (TT-13).
 
 ## Open question added 2026-12-05 (QĐ-39 / TT-13 update)
 
@@ -134,6 +136,7 @@ D2, D7, QĐ-08, QĐ-15, QĐ-20, QĐ-24, QĐ-39 (replaces QĐ-18; QĐ-38 now soft
   `PROBATION_WITHOUT_OFFICIAL` for both branches, message adds "(quản lý đứng kèm?)"; it never blocks
   anyway (**recommended**: one rule, no per-branch switch). (b) Per-branch: red at NVL, an info note at
   Tân Tạo (needs a branch setting, and re-opens soft levels that Q5 dropped).
+  → **Answered (a)**, see Decisions.
 
 ## Open questions for Huy (recommended option first) — original list, kept for history
 
