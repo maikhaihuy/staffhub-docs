@@ -27,8 +27,8 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | P1-FE `branch-schedule-settings-ui` (frontend) | ✅ merged into `develop` (`fbbc569`), archived as `2026-11-29-branch-schedule-settings-ui` |
 | P2a `weekly-schedule-lifecycle` (backend, Ben) | ✅ merged (`658ec51`), archived (`8364daa`) — no QA report yet. Brief: [`briefs/P2-weekly-schedule-lifecycle.md`](briefs/P2-weekly-schedule-lifecycle.md) |
 | P2b `availability-deadline-and-planned-window` (backend, Ben) | ✅ merged (`9852aec`, review fixes `081e62a`), archived (`2dc7e48`) — no QA report yet. API changes → FE brief P2b-FE |
-| P2-FE `manager-weekly-scheduling` (frontend, Pippo) | ✅ done — merged (`c05f7f6`, fixes `ac03e4f`, `2004926`), task 6.4 passed ([`qa/2026-12-05-issue-46-retest.md`](qa/2026-12-05-issue-46-retest.md)); archive PR `docs/archive-manager-weekly-scheduling` waiting for merge. Brief: [`briefs/P2-FE-manager-weekly-scheduling.md`](briefs/P2-FE-manager-weekly-scheduling.md) |
-| frontend #46 khung in wrong rows on "Đăng ký ca" (change `fix-availability-khung-rows`, Pippo) | ✅ done — merged (`867c66b`, `9345e33`), QA retest passed; archive PR `docs/archive-fix-availability-khung-rows` waiting for merge |
+| P2-FE `manager-weekly-scheduling` (frontend, Pippo) | ✅ done — merged (`c05f7f6`, fixes `ac03e4f`, `2004926`), task 6.4 passed ([`qa/2026-12-05-issue-46-retest.md`](qa/2026-12-05-issue-46-retest.md)); archived (`9751481`). Brief: [`briefs/P2-FE-manager-weekly-scheduling.md`](briefs/P2-FE-manager-weekly-scheduling.md) |
+| frontend #46 khung in wrong rows on "Đăng ký ca" (change `fix-availability-khung-rows`, Pippo) | ✅ done — merged (`867c66b`, `9345e33`), QA retest passed; archived (`9ee7644`) |
 | B15 staff see manager nav (frontend) | ✅ merged, archived (`cf133df`), QA passed ([`qa/2026-12-04-b15-staff-nav.md`](qa/2026-12-04-b15-staff-nav.md)) |
 | `remove-stale-openspec-changes` (backend) | ✅ merged (`f2b1237`) |
 | P2b-FE partial windows `10-12` (frontend, Pippo) | 📝 brief [`briefs/P2b-FE-partial-windows.md`](briefs/P2b-FE-partial-windows.md) ready — Pippo to start; then B20 for Ben |

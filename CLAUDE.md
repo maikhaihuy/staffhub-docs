@@ -69,6 +69,13 @@ Confirmed decisions:
   short-staffed week may be published on purpose). Headcount/coverage checked minute by minute;
   max khung/day counted per branch; probation employee needs a non-probation colleague present the
   whole time ("nhân viên chính thức"; seniority preference skipped). No soft rules for now.
+- **D8** (2026-12-05, supersedes the "staff see no assignments until published" part of D5 / P2 Q2)
+  Staff see their own assignments as soon as the manager makes them, draft days included; draft ones
+  are shown greyed with a "Nháp – có thể thay đổi" label. Staff may also see their colleagues'
+  assignments in their own branches (team schedule, QĐ-26), draft included, once B17 scopes Employee
+  reads to their branches (B24). Once a registration has an assignment, staff can no longer change or
+  withdraw it: `409 ALREADY_ASSIGNED` ("Bạn đã được xếp ca này, liên hệ quản lý để đổi"); `PATCH
+  /availability` accepts `null` for both times (back to whole khung). Backend B22, frontend B23.
 
 The sheets' `Quyết định` tab (QĐ-01…QĐ-38, TT-01…TT-11) is the field-tested requirement log;
 proposals cite the QĐ they implement.

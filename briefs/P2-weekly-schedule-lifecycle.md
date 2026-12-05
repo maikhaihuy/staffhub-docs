@@ -104,7 +104,8 @@ QĐ-34, QĐ-37, TT-04 (by manual edit), TT-05.
 ## Decisions (Huy, 2026-11-29)
 
 - **Q1** `publishedAt` timestamp; `MasterShift.status` untouched (stays `ACTIVE`, as generation sets today).
-- **Q2** Staff see draft day/khung + Nghỉ/Đóng cửa, never assignments of an unpublished day (own included).
+- **Q2** ~~Staff see draft day/khung + Nghỉ/Đóng cửa, never assignments of an unpublished day (own included).~~
+  **Superseded 2026-12-05 by D8**: staff see their own draft assignments (greyed, "Nháp"); see backlog B22–B24.
 - **Q3** Deadline = Sun 00:00 shop time before `weekStart` (`availabilityCloseHoursBefore = 24`
   from `weekStart` 00:00); opening = manager opens the week; only staff are blocked; Manager stays
   read-only on availability. Manager registering on behalf of staff → later (backlog B16).
