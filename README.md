@@ -37,4 +37,5 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | P3-FE `schedule-warnings` (frontend, Pippo) | ✅ brief [`briefs/P3-FE-schedule-warnings.md`](briefs/P3-FE-schedule-warnings.md) ready — Pippo can start |
 | B20 + B22 `staff-draft-visibility-and-registration-lock` (backend, Ben) | ✅ merged (PR #73, `428f777`, `be31283`), archived (`fde90cd`) — re-seed needed; ship with/just before B23 |
 | B23 staff draft label (frontend, Pippo) | ✅ brief [`briefs/B23-FE-staff-draft-label.md`](briefs/B23-FE-staff-draft-label.md) ready — #76 (`publishedAt` on assignments) merged `8a80e0c`; Pippo can start |
+| B29 staff bottom tab bar (frontend, Pippo) | 📝 brief [`briefs/B29-FE-staff-bottom-tabs.md`](briefs/B29-FE-staff-bottom-tabs.md) draft — waiting for Huy on Q1–Q5; after #36 |
 | P4–P6 | not started |
