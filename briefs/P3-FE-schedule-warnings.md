@@ -1,9 +1,9 @@
 # P3-FE Rule warnings on the manager's week screen
 
-Status: ready (Q1–Q3 answered by Huy 2026-12-05, "làm đơn giản trước") — Pippo starts after PR #72 merges
+Status: ready (Q1–Q3 answered by Huy 2026-12-05, "làm đơn giản trước") — PR #72 merged, Pippo can start
 Repo(s): frontend
-Owner: Pippo · Builds on backend P3 `schedule-rule-validation` (PR #72, branch
-`feature/schedule-rule-validation`, not merged yet) and P2-FE `/rosters` week screen (merged).
+Owner: Pippo · Builds on backend P3 `schedule-rule-validation` (PR #72, merged `dcefbc2` + `e065e70`,
+archived `0a1f6fc`) and P2-FE `/rosters` week screen (merged).
 Source: [`briefs/P3-schedule-rule-validation.md`](P3-schedule-rule-validation.md), decision D7 in `CLAUDE.md`.
 
 ## Why
@@ -13,7 +13,7 @@ counter is even misleading: Sáng has định mức 1, yet 10–12 needs 2 peopl
 P3 gives a list of rule warnings for the week; this item shows them where the manager works, so the
 draft is fixed before **Chốt lịch** (warnings never block, D7).
 
-## API (from PR #72 "API changes", backend `origin/feature/schedule-rule-validation` @ `53d4f78`)
+## API (from PR #72 "API changes", merged into backend `develop`)
 
 - `GET /schedules/weeks/:weekStart/validation?branchId=` → `ScheduleWarning[]`. Same permission and branch
   scope as `GET /schedules/weeks/:weekStart`. A week not opened → `[]` (call it unconditionally).
@@ -35,6 +35,7 @@ draft is fixed before **Chốt lịch** (warnings never block, D7).
 | `UNDER_COVERAGE` | branch-wide window below its minimum (e.g. 10–12 ≥ 2, CN 12–16 ≥ 3) | – | – | ✓ |
 
 - Closed days/khung produce no warnings. No change to existing endpoints.
+- Known limit (backlog B25): leave and `ABSENT` assignments are not considered yet.
 
 ## Scope
 
@@ -100,7 +101,7 @@ D7 (P3 Q1–Q6, QĐ-39 config), QĐ-08, QĐ-15, QĐ-20, QĐ-24, QĐ-39, TT-07, T
 
 ## Depends on
 
-Backend P3 PR #72 merged (and the DEV DB re-seeded with the QĐ-39 config). P2-FE ✅, P2b-FE ✅ merged.
+Backend P3 PR #72 ✅ merged (re-seed the DEV DB for the QĐ-39 config). P2-FE ✅, P2b-FE ✅ merged.
 
 ## API impact
 

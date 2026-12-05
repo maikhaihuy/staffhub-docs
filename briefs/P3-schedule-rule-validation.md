@@ -1,6 +1,6 @@
 # P3 Schedule rule validation (warnings)
 
-Status: in progress (backend, `feature/schedule-rule-validation`, PR #72) — QĐ-39 table and Q6 = (a) confirmed by Huy 2026-12-05
+Status: done (PR #72 merged `dcefbc2` + `e065e70`, archived `0a1f6fc`) — QĐ-39 table and Q6 = (a) confirmed by Huy 2026-12-05
 Repo(s): backend (frontend P3-FE warnings panel follows, written after this PR's "API changes")
 Owner: Ben · Source: [`plans/2026-11-28-manager-parity-proposals.md`](../plans/2026-11-28-manager-parity-proposals.md) § P3
 
