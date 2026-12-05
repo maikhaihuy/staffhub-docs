@@ -1,6 +1,6 @@
 # B29 Staff navigation: bottom tab bar with 4 sections
 
-Status: draft (open questions Q1–Q5 waiting for Huy)
+Status: ready (Q1–Q5 answered by Huy 2026-12-05, "đơn giản ít phức tạp trước") — after #36; backend B32 before Nhiệm vụ ships
 Repo(s): frontend
 Owner: Pippo · Source: frontend `CLAUDE.md` "App Structure — Staff Navigation (4 sections)" and
 "Screen Specifications"; request from Pippo 2026-12-05 (split out of #36).
@@ -25,15 +25,21 @@ tab bar, answering at a glance "Hôm nay tôi có làm không? Mấy giờ? Tôi
 
 ## Scope
 
-1. On phone widths (< 768 px) a **fixed bottom tab bar** for staff (who sees it: Q5), with the sections of
-   Q1, active tab highlighted, safe-area padding; the #36 menu button stays for other pages.
+1. On phone widths (< 768 px) a **fixed bottom tab bar** with **Lịch ca / Nhiệm vụ / Thu nhập / Cá nhân**,
+   only for accounts **without any manager/admin permission** (Q5), active tab highlighted, safe-area padding; the #36 menu button stays for other pages.
    On desktop the same sections appear in the sidebar (CLAUDE.md).
-2. **Lịch ca** = one page with inner tabs (labels per Q3): my schedule (`/my-calendars` content), register
+2. **Lịch ca** = one page with inner tabs **"Lịch của tôi" / "Đăng ký ca" / "Đã làm"** (Q3): my schedule (`/my-calendars` content), register
    (`/my-availabilities` content), history (`/my-shift-history` content). Old URLs keep working
    (redirect to the right inner tab) so links and bookmarks don't break.
 3. **Thu nhập** = today's `/income`; **Cá nhân** = today's `/profile`.
-4. **Nhiệm vụ** per Q2.
-5. Staff landing page after login per Q4; Tổng quan placeholder no longer shown to staff.
+4. **Nhiệm vụ** = a plain list of the staff member's tasks **for today** (Q1/Q2): tasks of their own sub shifts
+   (dedicated) and of their master shift (shared), each with title, khung and a "Xong" button
+   (`POST /tasks/:id/complete`, no evidence, no note); completed ones ticked. No shift card, no clock, no
+   check-in/out, no checkout gate (D3). Empty state "Hôm nay bạn không có nhiệm vụ nào". Data with existing
+   endpoints: own `GET /assignments` for today → `GET /tasks?subShiftId=` / `?masterShiftId=` (a few calls).
+   Known limit: a completion cannot be undone (no API); a dedicated "my tasks" endpoint can come later.
+5. Staff land on **Lịch ca → Lịch của tôi** (current week, today highlighted) after login (Q4); the Tổng quan
+   placeholder is no longer shown to staff.
 6. Vietnamese labels with icons; 390 px; no API change.
 
 ## Out of scope
@@ -54,7 +60,14 @@ navigation (keeps #36's sidebar + menu); check-in/out (D3).
 
 Frontend `CLAUDE.md` staff navigation; D3 (no check-in now); QĐ-26 (weekly view for staff).
 
-## Open questions for Huy (recommended option first)
+## Decisions (Huy, 2026-12-05)
+
+- **Q1/Q2** 4 tabs as in `CLAUDE.md`; Nhiệm vụ is only today's task list (no shift card, no check-in).
+- **Q3** Inner tabs "Lịch của tôi" / "Đăng ký ca" / "Đã làm".
+- **Q4** Landing = Lịch ca → Lịch của tôi.
+- **Q5** Bottom bar only for accounts without manager/admin permissions.
+
+## Open questions for Huy (recommended option first) — original list, kept for history
 
 - **Q1 — How many tabs now?** (a) **3 tabs: Lịch ca / Thu nhập / Cá nhân**, add Nhiệm vụ when check-in/out
   comes back (**recommended**: D3 turned check-in off and the shop's sheets have no task list, so a
@@ -73,7 +86,8 @@ Frontend `CLAUDE.md` staff navigation; D3 (no check-in now); QĐ-26 (weekly view
 
 ## Depends on
 
-#36 `fix-mobile-navigation` merged (same layout files). Best after B23 and P3-FE (Pippo's current queue).
+#36 `fix-mobile-navigation` merged (same layout files). Backend **B32** (staff can only complete tasks as
+themselves) merged before the Nhiệm vụ tab ships. Best after B23 and P3-FE (Pippo's current queue).
 
 ## API impact
 
