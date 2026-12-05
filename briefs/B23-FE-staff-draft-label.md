@@ -1,7 +1,7 @@
 # B23 Staff see their draft shifts, greyed "Nháp", and locked registrations
 
-Status: draft (open question Q1 waiting for Huy)
-Repo(s): frontend (+ one tiny backend field, see Q1)
+Status: ready (Q1 = a, backend #76 merged `8a80e0c`) — Pippo can start
+Repo(s): frontend
 Owner: Pippo · Builds on backend #73 `staff-draft-visibility-and-registration-lock` (B20 + B22, merged and
 archived `fde90cd`) and P2b-FE `partial-availability-windows` (merged, archive pending).
 Source: decision D8 in `CLAUDE.md`; backlog B22, B23.
@@ -27,13 +27,13 @@ draft shift exactly like a confirmed one.
 - Removing an assignment puts its registration back to `REGISTERED`.
 - **BREAKING**: `allowCustomAvailabilityTime` dropped from branch schedule config (frontend already
   stopped sending it, #51).
-- **Gap**: assignment responses' `subShift.masterShift` select has **no `publishedAt`**
-  (`assignmentInclude`), so `/my-calendars` cannot tell a draft shift from a published one (Q1).
+- **#76** (merged `8a80e0c`): assignment responses now include `subShift.masterShift.publishedAt` (Q1 = a).
 
 ## Scope
 
-1. **`/my-calendars`**: own shifts on unpublished days shown greyed with the label
-   "Nháp – có thể thay đổi"; published ones unchanged.
+1. **`/my-calendars`**: a shift with `assignment.subShift.masterShift.publishedAt === null` is shown greyed
+   with the label "Nháp – có thể thay đổi"; published ones unchanged. Add `publishedAt: string | null` to
+   the frontend assignment type (`features/assignment/types`) for `subShift.masterShift`.
 2. **"Đăng ký ca"** (`/my-availabilities/…`): an `ASSIGNED` registration shows "Đã được xếp ca"
    (plus "Nháp" greyed when `publishedAt` is null) and **no** Thay đổi / Huỷ đăng ký buttons; a
    `409 ALREADY_ASSIGNED` from a stale screen shows the API message and refreshes.
@@ -66,7 +66,11 @@ Until B23 merges, keep the DEV DB in mind when testing staff screens.
 
 D6, D8; QĐ-26 (staff schedule view), backlog B22/B23.
 
-## Open question for Huy (recommended option first)
+## Decision (Huy, 2026-12-05)
+
+- **Q1** (a): backend adds `publishedAt` to assignment responses — done in #76.
+
+## Open question (history)
 
 - **Q1 — How does `/my-calendars` know a shift is a draft?** (a) Ben adds `publishedAt` to the
   `masterShift` select of assignment responses — one line + test, no breaking change; Pippo then reads
@@ -75,8 +79,8 @@ D6, D8; QĐ-26 (staff schedule view), backlog B22/B23.
 
 ## Depends on
 
-#73 ✅ (merged), P2b-FE ✅ (merged), Q1 (a) → a tiny backend PR first.
+#73 ✅, #76 ✅ (both merged; re-seed the DEV DB), P2b-FE ✅ (merged).
 
 ## API impact
 
-Only Q1 (a): assignment responses gain `subShift.masterShift.publishedAt`.
+None new beyond #73 and #76.
