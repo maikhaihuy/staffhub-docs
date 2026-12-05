@@ -34,6 +34,6 @@ read [`CLAUDE.md`](CLAUDE.md) first for how the pieces fit together.
 | P2b-FE `partial-availability-windows` (frontend, Pippo) | 🧪 merged (`d43b963`, `36d72ee`) — QA + archive pending. Brief: [`briefs/P2b-FE-partial-windows.md`](briefs/P2b-FE-partial-windows.md) |
 | Ops: platform decided (Dom, D-ops-1) | 📝 not deployed yet — first plan pending in `ops/plans/` |
 | P3 `schedule-rule-validation` (backend, Ben) | 🛠 PR #72 open (`feature/schedule-rule-validation` @ `53d4f78`, incl. QĐ-39 seed config, Q6 = a). Brief: [`briefs/P3-schedule-rule-validation.md`](briefs/P3-schedule-rule-validation.md) |
-| P3-FE `schedule-warnings` (frontend, Pippo) | 📝 brief [`briefs/P3-FE-schedule-warnings.md`](briefs/P3-FE-schedule-warnings.md) draft — waiting for Huy on Q1–Q3; starts after PR #72 merges |
+| P3-FE `schedule-warnings` (frontend, Pippo) | ✅ brief [`briefs/P3-FE-schedule-warnings.md`](briefs/P3-FE-schedule-warnings.md) ready — starts after PR #72 merges |
 | B20 + B22 (backend, Ben) | 🛠 local branch `feature/draft-visibility-registration-lock` (12-05) |
 | P4–P6 | not started |

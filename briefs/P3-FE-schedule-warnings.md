@@ -1,6 +1,6 @@
 # P3-FE Rule warnings on the manager's week screen
 
-Status: draft (open questions Q1–Q3 waiting for Huy)
+Status: ready (Q1–Q3 answered by Huy 2026-12-05, "làm đơn giản trước") — Pippo starts after PR #72 merges
 Repo(s): frontend
 Owner: Pippo · Builds on backend P3 `schedule-rule-validation` (PR #72, branch
 `feature/schedule-rule-validation`, not merged yet) and P2-FE `/rosters` week screen (merged).
@@ -43,7 +43,8 @@ draft is fixed before **Chốt lịch** (warnings never block, D7).
    are all checked.
 2. **Warnings panel** on Tab Lịch: count in the header ("3 cảnh báo"), list grouped by day showing
    `message` as-is; clicking an item scrolls to / highlights the day and khung (or the employee's chip).
-   Empty state "Không có cảnh báo". Layout per Q1.
+   Empty state "Không có cảnh báo". Desktop: a column on the right of Tab Lịch; phone: a collapsible
+   block above the grid (Q1).
 3. **Inline markers** on Tab Lịch:
    - khung cell red-bordered when a warning has its `subShiftId` (`UNDER_HEADCOUNT`, `OVER_CAPACITY`,
      and the per-person codes);
@@ -51,9 +52,10 @@ draft is fixed before **Chốt lịch** (warnings never block, D7).
    - `MAX_KHUNG_PER_DAY` marks all of that employee's chips that day;
    - `UNDER_COVERAGE` (no khung) marks the **day row** with the time range (e.g. "12:00–16:00 thiếu 1").
    Tooltip / tap shows the message(s).
-4. **Counter** `x/định mức` per Q2.
+4. **Counter** `x/định mức` stays, but its colour comes only from the warnings: red when the khung has an
+   `UNDER_HEADCOUNT` warning, neutral otherwise (Q2).
 5. **Publish dialog**: adds "Còn N cảnh báo đỏ." when N > 0 (P3 Q4); still allows Chốt lịch.
-6. **Picker hint** (Q3).
+6. **No hint in the assign picker** (Q3); the warnings refresh right after each pick.
 7. Vietnamese copy, works at 390 px (panel collapsible above the grid on a phone).
 
 ## Out of scope
@@ -78,7 +80,13 @@ showing warnings to staff.
 
 D7 (P3 Q1–Q6, QĐ-39 config), QĐ-08, QĐ-15, QĐ-20, QĐ-24, QĐ-39, TT-07, TT-13.
 
-## Open questions for Huy (recommended option first)
+## Decisions (Huy, 2026-12-05) — keep it simple first
+
+- **Q1** Panel = right column on desktop, collapsible block above the grid on a phone.
+- **Q2** Keep the `x/định mức` counter, coloured from the warnings only.
+- **Q3** No picker hints for now.
+
+## Open questions for Huy (recommended option first) — original list, kept for history
 
 - **Q1 — Where is the panel?** A column on the right of Tab Lịch on desktop, collapsible block above
   the grid on a phone (**recommended**: always visible while assigning). Or a drawer opened by a
