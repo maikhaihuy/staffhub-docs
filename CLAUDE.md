@@ -79,6 +79,9 @@ Confirmed decisions:
   reads to their branches (B24). Once a registration has an assignment, staff can no longer change or
   withdraw it: `409 ALREADY_ASSIGNED` ("Bạn đã được xếp ca này, liên hệ quản lý để đổi"); `PATCH
   /availability` accepts `null` for both times (back to whole khung). Backend B22, frontend B23.
+- **D9** (2026-12-05) Staff leave requests stay simple: the employee only submits "xin nghỉ" for one of
+  their shifts (reason optional); they do **not** pick a replacement. The manager/admin approves and finds
+  the replacement (re-assigns on the week screen). Backend B36.
 
 The sheets' `Quyết định` tab (QĐ-01…QĐ-38, TT-01…TT-11) is the field-tested requirement log;
 proposals cite the QĐ they implement.
