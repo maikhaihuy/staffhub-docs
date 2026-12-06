@@ -40,12 +40,12 @@ coordinating through this repo. Each conversation starts by reading its file in
   remote branches (`git branch -r --no-merged origin/develop`) — work is often done on a branch
   that hasn't been merged yet.
 
-## Current focus (2026-11-28)
+## Current focus (2026-12-06)
 
 Replace the manager's two Google Sheets (registration + scheduling/payroll) with StaffHub, then
-run both in parallel for one month. Plan:
-[`plans/2026-11-28-manager-sheet-parity.md`](plans/2026-11-28-manager-sheet-parity.md);
-build order P0–P6: [`plans/2026-11-28-manager-parity-proposals.md`](plans/2026-11-28-manager-parity-proposals.md).
+run both in parallel for one month. Requirements by module: [`requirements/`](requirements/);
+phases: [`roadmap.md`](roadmap.md); ticket states: [`board.md`](board.md) (the only place for status).
+Original plan (2026-11-28): [`plans/2026-11-28-manager-sheet-parity.md`](plans/2026-11-28-manager-sheet-parity.md).
 
 Confirmed decisions:
 - **D1** Replace the sheets fully; one-month parallel run.
@@ -61,7 +61,7 @@ Confirmed decisions:
   before the week (`availabilityCloseHoursBefore = 24` from `weekStart`), staff only; Manager stays
   read-only on availability (on-behalf registration = B16). Closing a day/khung with assignments is
   rejected until they are removed. No backfill of existing shifts. Built as two backend PRs (P2a, P2b).
-  Details: [`briefs/P2-weekly-schedule-lifecycle.md`](briefs/P2-weekly-schedule-lifecycle.md).
+  Details: [`briefs/P2-weekly-schedule-lifecycle.md`](archive/briefs/P2-weekly-schedule-lifecycle.md).
 - **D6** (2026-12-04, P2b-FE) Staff can always register part of a khung (Vào / Ra dropdowns, 30-minute
   steps); the per-branch `allowCustomAvailabilityTime` setting is removed (B20). Staff see a fixed
   deadline line ("hết Thứ 7 trước tuần làm"), no per-branch deadline API for now.
@@ -103,6 +103,11 @@ proposals cite the QĐ they implement.
 
 ## Writing docs here
 
+- **Flow of a feature:** Huy ⇄ Blaise discuss until it is agreed (no files while clarifying) → Blaise
+  updates `requirements/<module>.md` and splits it into tickets on `board.md` (a short brief in
+  `briefs/` only when a ticket needs more than a few lines) → Ben/Pippo design (OpenSpec proposal,
+  Huy approves) → build → Quin QA → Huy UAT → Done (change archived; done briefs move to `archive/briefs/`).
+- Status lives **only** on `board.md`; briefs and backlog rows don't carry a status line.
+- `requirements/` is written in Vietnamese (it is for Huy); everything else in this repo in English.
 - Date-prefix plans and audits (`plans/YYYY-MM-DD-<topic>.md`).
-- Put a status line at the top of every proposal/brief, and update it when the work lands.
 - Closed docs go to `archive/` with a row in `archive/README.md`. Don't delete history.

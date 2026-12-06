@@ -1,6 +1,6 @@
 # B23 Staff see their draft shifts, greyed "Nháp", and locked registrations
 
-Status: ready (Q1 = a, backend #76 merged `8a80e0c`) — Pippo can start
+Tracking: [`board.md`](../board.md)
 Repo(s): frontend
 Owner: Pippo · Builds on backend #73 `staff-draft-visibility-and-registration-lock` (B20 + B22, merged and
 archived `fde90cd`) and P2b-FE `partial-availability-windows` (merged, archive pending).

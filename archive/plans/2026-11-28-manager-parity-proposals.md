@@ -1,6 +1,6 @@
 # OpenSpec proposal briefs — Manager sheet parity (2026-11-28)
 
-Companion to [`2026-11-28-manager-sheet-parity.md`](2026-11-28-manager-sheet-parity.md). Each brief is an input for
+Companion to [`2026-11-28-manager-sheet-parity.md`](../../plans/2026-11-28-manager-sheet-parity.md). Each brief is an input for
 `/opsx:propose` in the named repo. Claude Code should re-read the actual source before writing
 the full proposal (ways-of-working rule). Order = build order.
 

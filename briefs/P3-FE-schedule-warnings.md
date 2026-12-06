@@ -1,10 +1,10 @@
 # P3-FE Rule warnings on the manager's week screen
 
-Status: ready (Q1–Q3 answered by Huy 2026-12-05, "làm đơn giản trước") — PR #72 merged, Pippo can start
+Tracking: [`board.md`](../board.md)
 Repo(s): frontend
 Owner: Pippo · Builds on backend P3 `schedule-rule-validation` (PR #72, merged `dcefbc2` + `e065e70`,
 archived `0a1f6fc`) and P2-FE `/rosters` week screen (merged).
-Source: [`briefs/P3-schedule-rule-validation.md`](P3-schedule-rule-validation.md), decision D7 in `CLAUDE.md`.
+Source: [`briefs/P3-schedule-rule-validation.md`](../archive/briefs/P3-schedule-rule-validation.md), decision D7 in `CLAUDE.md`.
 
 ## Why
 

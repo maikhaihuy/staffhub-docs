@@ -1,6 +1,6 @@
 # B29 Staff navigation: bottom tab bar with 4 sections
 
-Status: ready (Q1–Q5 answered by Huy 2026-12-05, "đơn giản ít phức tạp trước") — after #36; backend B32 before Nhiệm vụ ships
+Tracking: [`board.md`](../board.md)
 Repo(s): frontend
 Owner: Pippo · Source: frontend `CLAUDE.md` "App Structure — Staff Navigation (4 sections)" and
 "Screen Specifications"; request from Pippo 2026-12-05 (split out of #36).

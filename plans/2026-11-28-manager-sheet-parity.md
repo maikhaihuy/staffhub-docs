@@ -1,5 +1,9 @@
 # StaffHub Manager role — Google Sheets parity plan (2026-11-28)
 
+> **2026-12-06:** kept as the original plan. Current phases: [`../roadmap.md`](../roadmap.md); requirements by
+> module: [`../requirements/`](../requirements/); ticket states: [`../board.md`](../board.md). Several details below
+> were superseded by decisions D2–D10 (e.g. QĐ-39 headcount, staff see draft shifts).
+
 Goal (confirmed by user 2026-11-28): **StaffHub fully replaces the Google Sheets system** for the
 Manager role, with **one month of parallel running** before cutover.
 
