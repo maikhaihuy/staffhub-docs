@@ -82,6 +82,9 @@ Confirmed decisions:
 - **D9** (2026-12-05) Staff leave requests stay simple: the employee only submits "xin nghỉ" for one of
   their shifts (reason optional); they do **not** pick a replacement. The manager/admin approves and finds
   the replacement (re-assigns on the week screen). Backend B36.
+- **D10** (2026-12-06, B34) Limits for integer settings: max khung/day 1–10; people counts (định mức,
+  max per khung, min per time window) 1–20; registration open/close offsets 0–168 hours; sort order 0–999.
+  Enforced in the API (400, Vietnamese) and mirrored in the forms.
 
 The sheets' `Quyết định` tab (QĐ-01…QĐ-38, TT-01…TT-11) is the field-tested requirement log;
 proposals cite the QĐ they implement.
