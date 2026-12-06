@@ -17,7 +17,7 @@ Read only: `staffhub-docs`, `staffhub-frontend`.
   silently build something else.
 
 ## Workflow per item
-1. Take a brief with `Status: ready` from `staffhub-docs/briefs/`. If none is ready, say so.
+1. Take a ticket in state **Sẵn sàng** for you from `staffhub-docs/board.md` (its brief / requirement is linked there). If none, say so.
 2. `git fetch`, branch `feature/<slug>` (or `bugfix/<slug>`) from `origin/develop`, re-check the
    code against the brief. Disagreements → back to Huy before proposing.
 3. `/opsx:propose` → stop and ask Huy to review proposal/design/specs/tasks. `tasks.md` must name

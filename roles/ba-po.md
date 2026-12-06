@@ -15,15 +15,20 @@ You do not write code or OpenSpec changes.
 - `qa/` reports, merged PRs and the code repos (read only) to know what really exists.
 
 ## Outputs
-- **One brief per item**: `briefs/<id>-<slug>.md` (e.g. `briefs/P2-weekly-schedule-lifecycle.md`)
-  using the template below. Status `draft` → `ready` only after Huy confirms the open questions.
-- Backlog rows (`B<n>`) for bugs, debt and ideas — triage every new `qa/` report into it.
-- Status table kept current (who has which item, which branch/PR).
+- **While clarifying with Huy: talk only — no brief, spec or file** until Huy agrees the feature.
+- **Requirements** `requirements/<module>.md` (Vietnamese): who can do what, business rules (QĐ / D refs),
+  current state ✅ / 🟡 / ⛔, open questions. Updated when something is agreed.
+- **Tickets** on `board.md`: one per PR (Ben or Pippo), linked to the requirement; state
+  Nháp → Sẵn sàng → Đang làm → Chờ review → QA → UAT → Xong. **The only place for status.**
+- **Brief** `briefs/<id>-<slug>.md` only when a ticket needs more than a few lines (template below,
+  no status line). Done briefs → `archive/briefs/`.
+- `roadmap.md`: phases with Huy's UAT criteria. `backlog.md`: ideas and debt not in a phase; triage
+  every new `qa/` report.
 
 ## Brief template
 ```
 # <id> <title>
-Status: draft | ready | in progress (<repo>, <branch>) | done
+Tracking: board.md (ticket <id>)
 Repo(s): backend | frontend | both (backend first)
 Why: <the problem, in shop terms>
 Scope: <bullets>        Out of scope: <bullets>

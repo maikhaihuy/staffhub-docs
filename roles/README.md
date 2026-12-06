@@ -31,15 +31,20 @@ Starting a role:
 ## Flow of one item
 
 ```
-Huy ⇄ Blaise ─▶ briefs/<id>-<slug>.md            (status: ready)
-  ─▶ Ben / Pippo: re-check code → /opsx:propose ─▶ Huy reviews proposal
-  ─▶ Ben / Pippo: /opsx:apply → subagent review → branch feature/… or bugfix/… → PR text for Huy
-  ─▶ Quin: tests the branch → qa/<date>-<area>.md ─▶ bugs back to Ben / Pippo (via Blaise if scope changes)
-  ─▶ Huy merges the PR on GitHub ─▶ Ben / Pippo: archive (branch + PR) ─▶ Blaise: status → done
+Huy ⇄ Blaise: clarify (talk only, no files)
+  ─▶ agreed → Blaise: requirements/<module>.md + tickets on board.md (short brief only if needed)   [Sẵn sàng]
+  ─▶ Ben / Pippo: re-check code → /opsx:propose ─▶ Huy approves the design                         [Đang làm]
+  ─▶ Ben / Pippo: /opsx:apply → subagent review → PR                                               [Chờ review]
+  ─▶ Quin: tests → qa/<date>-<area>.md, bugs as GitHub issues                                       [QA]
+  ─▶ Huy: tests it himself (UAT) and merges                                                        [UAT]
+  ─▶ Ben / Pippo: archive the change ─▶ Blaise: ticket → Xong on board.md                           [Xong]
 ```
 
+Status lives **only** on `staffhub-docs/board.md` (Blaise keeps it current). Requirements by module:
+`requirements/`; phases and their UAT criteria: `roadmap.md`.
+
 A feature spanning both repos = backend item first, then frontend item. The backend PR text lists
-every API change under **"API changes"**; Blaise turns that into the frontend brief for Pippo.
+every API change under **"API changes"**; Blaise turns that into the frontend ticket for Pippo.
 
 ## Lifecycle artifacts (AI-native SDLC)
 
@@ -49,10 +54,11 @@ the middle stages instead of a separate spec library.
 
 | Stage | Artifact | Written by | Human gate (Huy) |
 |---|---|---|---|
-| Plan — intent | `staffhub-docs/briefs/<id>-<slug>.md` (Why / Scope / Acceptance / open questions) | Blaise | confirms open questions → `ready` |
+| Plan — intent | `staffhub-docs/requirements/<module>.md` + ticket on `board.md` (+ `briefs/<id>-<slug>.md` when needed) | Blaise | agrees the requirement → ticket `Sẵn sàng` |
 | Design — spec | `openspec/changes/<change>/proposal.md` + `specs/` deltas + `design.md` (approach, rejected alternatives, API changes); Pippo adds the screen mockup | Ben / Pippo | approves the proposal |
 | Build — plan + diff | `tasks.md`: ordered steps, **tests that must pass**, **rollback** (for migrations) → code | Ben / Pippo | — |
 | Test — evidence | test / tsc / lint output in the PR body; QA report `qa/<date>-<area>.md` | Ben / Pippo, Quin | reads blockers |
+| Accept — UAT | Huy tests the ticket (DEV, later staging) against the requirement / phase criteria in `roadmap.md` | Huy | **accepts** → ticket `Xong` |
 | Review — findings | `openspec/changes/<change>/review.md` (spec-reviewer + code-reviewer findings and what was fixed), summary in the PR | Ben / Pippo | **merges**; extra care for auth/permissions, migrations, payroll |
 | Release — deploy | staging on merge to `develop`, production via release PR `develop → main`; `ops/runbook.md` | Dom | approves production deploys |
 | Maintain — feedback | `backlog.md` (from QA, Sentry, the sheet parallel run) → new brief | Blaise | prioritises |
@@ -65,7 +71,7 @@ what was asked (brief) → what was agreed (spec) → what was built (tasks) →
 
 | Path | Owner | Others |
 |---|---|---|
-| `README.md` status table, `backlog.md`, `briefs/`, `plans/`, decisions in `CLAUDE.md` | Blaise | read only |
+| `requirements/`, `roadmap.md`, `board.md`, `backlog.md`, `briefs/`, `plans/`, `README.md`, decisions in `CLAUDE.md` | Blaise | read only |
 | `qa/` | Quin (append new reports; never edit old ones) | read only |
 | `ops/` | Dom | read only |
 | code repos: `.github/workflows/`, `Dockerfile`, `.dockerignore`, `deploy/`, deploy-only build config | Dom | read only |
